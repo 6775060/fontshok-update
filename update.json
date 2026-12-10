@@ -1,14 +1,14 @@
 {
  "engine": 1,
- "version": "0.18.16",
- "notes": "עיצוב בפס המבצעים (מודגש, סגול) נשמר באתר",
+ "version": "0.18.17",
+ "notes": "כרטיס 8: קובץ הפונט בעמוד הפונט (זיהוי, גיבוי, החלפה באותה כתובת)",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.16",
-   "url": "payload/app-0.18.16.asar.gz",
-   "sha256": "c2b4676254ad2a8ed82e08c499b40c98cf5c691c30588165d1592c645ad9e27e",
-   "size": 368992,
+   "version": "0.18.17",
+   "url": "payload/app-0.18.17.asar.gz",
+   "sha256": "0e96236df0ae3fb4e7031c0ca803c212d060f3509126c3776c2d82de1ee3f18d",
+   "size": 368994,
    "gz": true
   },
   {
@@ -21,10 +21,10 @@
   },
   {
    "name": "FontShokTool.exe",
-   "version": "0.18.16",
-   "url": "payload/FontShokTool-0.18.16.exe.gz",
-   "sha256": "b188dbfa7ea2eac1a07e4e2e6309270a50e7de79ae9e2a8b0de3bed3558a3d1b",
-   "size": 3615069,
+   "version": "0.18.17",
+   "url": "payload/FontShokTool-0.18.17.exe.gz",
+   "sha256": "79640d3b7c0ea43fd828ce9d9a04de0c8cb93ef48440b119983e7417da0f298e",
+   "size": 3624179,
    "gz": true
   }
  ]
