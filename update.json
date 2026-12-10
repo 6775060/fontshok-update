@@ -1,14 +1,14 @@
 {
  "engine": 1,
- "version": "0.18.10",
- "notes": "העיצוב נשמר בתיבה גם אחרי חזרה",
+ "version": "0.18.11",
+ "notes": "מוצר חדש מתבנית בכלי האריזה",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.10",
-   "url": "payload/app-0.18.10.asar.gz",
-   "sha256": "5349bd5851626b55b6ec1afb56a13b2db0113fc4611eee1c54fb0bafd7c103c9",
-   "size": 368992,
+   "version": "0.18.11",
+   "url": "payload/app-0.18.11.asar.gz",
+   "sha256": "6099d80d58a39f86a79d58d998f6c4d1d0d0e34b5a859482ef3c52b3e6209c05",
+   "size": 369043,
    "gz": true
   },
   {
@@ -21,10 +21,10 @@
   },
   {
    "name": "FontShokTool.exe",
-   "version": "0.18.10",
-   "url": "payload/FontShokTool-0.18.10.exe.gz",
-   "sha256": "8920f593427cae8ef6251d7fd4452622c6240a7468bc9eedfdc35b55768c61bd",
-   "size": 3586778,
+   "version": "0.18.11",
+   "url": "payload/FontShokTool-0.18.11.exe.gz",
+   "sha256": "9ed79cb2d221a2955a8dc574d179e398088f09d7bd2b2933b1de3d960c8f3dc1",
+   "size": 3600910,
    "gz": true
   }
  ]
