@@ -1,14 +1,14 @@
 {
  "engine": 1,
- "version": "0.18.5",
- "notes": "עיצוב טקסט באייקונים: B, צבע, ניקוי",
+ "version": "0.18.6",
+ "notes": "מבצעים פעילים, סיום מבצע, קבוצות פונטים",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.5",
-   "url": "payload/app-0.18.5.asar.gz",
-   "sha256": "df046e757db0b01a6b917134b62d412f4220cd739d266be1b06db4537153e085",
-   "size": 368993,
+   "version": "0.18.6",
+   "url": "payload/app-0.18.6.asar.gz",
+   "sha256": "6dc507fb4241f1a292a4480cbaa5c62d279ef7ac98562d3c053530c8b1f0838d",
+   "size": 368992,
    "gz": true
   },
   {
@@ -21,10 +21,10 @@
   },
   {
    "name": "FontShokTool.exe",
-   "version": "0.18.5",
-   "url": "payload/FontShokTool-0.18.5.exe.gz",
-   "sha256": "794d83b3aa8b783fa9f9e2e884f568eb94e2465d0b2059ae0cb1d31b876b62cf",
-   "size": 3580268,
+   "version": "0.18.6",
+   "url": "payload/FontShokTool-0.18.6.exe.gz",
+   "sha256": "2f4e29284f82096d7fcb3a96996d429963a79928c45ad0be123830a6cb459f66",
+   "size": 3583177,
    "gz": true
   }
  ]
