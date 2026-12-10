@@ -1,14 +1,14 @@
 {
  "engine": 1,
- "version": "0.18.11",
- "notes": "מוצר חדש מתבנית בכלי האריזה",
+ "version": "0.18.12",
+ "notes": "מוצר חדש: תגיות, שדות חלון הרכישה, תקציר ותמונה",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.11",
-   "url": "payload/app-0.18.11.asar.gz",
-   "sha256": "6099d80d58a39f86a79d58d998f6c4d1d0d0e34b5a859482ef3c52b3e6209c05",
-   "size": 369043,
+   "version": "0.18.12",
+   "url": "payload/app-0.18.12.asar.gz",
+   "sha256": "50da3d6ba916caf9f45b36beabea30ee6161f9e24a7197dee86e23b8013bb95d",
+   "size": 368994,
    "gz": true
   },
   {
@@ -21,10 +21,10 @@
   },
   {
    "name": "FontShokTool.exe",
-   "version": "0.18.11",
-   "url": "payload/FontShokTool-0.18.11.exe.gz",
-   "sha256": "9ed79cb2d221a2955a8dc574d179e398088f09d7bd2b2933b1de3d960c8f3dc1",
-   "size": 3600910,
+   "version": "0.18.12",
+   "url": "payload/FontShokTool-0.18.12.exe.gz",
+   "sha256": "4364239998ebe58d6f759522d2af011cf0ddd8f0e00c9d759e7de4730f41b944",
+   "size": 3606199,
    "gz": true
   }
  ]
