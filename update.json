@@ -1,14 +1,14 @@
 {
  "engine": 1,
- "version": "0.18.7",
- "notes": "ניקוי סימוני עיצוב מהפס עד שהספרייה באתר תתעדכן",
+ "version": "0.18.8",
+ "notes": "שמירה בכל תיבה בפס, סרגל שמירה קבוע",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.7",
-   "url": "payload/app-0.18.7.asar.gz",
-   "sha256": "ba06ca46d7878af42c9497af186a5fcd7215b96c0c1050ad1e2b19e470931c94",
-   "size": 368992,
+   "version": "0.18.8",
+   "url": "payload/app-0.18.8.asar.gz",
+   "sha256": "53f94297b5807a6a5e88bcbbcf600f971e8d9cddd42dea7efd8e153795b394cc",
+   "size": 368991,
    "gz": true
   },
   {
@@ -21,10 +21,10 @@
   },
   {
    "name": "FontShokTool.exe",
-   "version": "0.18.7",
-   "url": "payload/FontShokTool-0.18.7.exe.gz",
-   "sha256": "507631f1daf3cc5d52333480c1990edacbfd33fb8c324174092b19cdb3844c17",
-   "size": 3584095,
+   "version": "0.18.8",
+   "url": "payload/FontShokTool-0.18.8.exe.gz",
+   "sha256": "fcffd6f8f4f23440b23fa5b1f622afee83a7267c610cb05297cd3d5e886a95ae",
+   "size": 3584466,
    "gz": true
   }
  ]
