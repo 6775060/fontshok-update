@@ -1,14 +1,14 @@
 {
  "engine": 1,
- "version": "0.18.13",
- "notes": "כפתור הקנייה בעמוד הפונט (השקה בקרוב), שורה חדשה למנויים",
+ "version": "0.18.14",
+ "notes": "מוצר חדש: מילוי מוצר קיים וריק (נקסוס), סידור רווחים בטופס",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.13",
-   "url": "payload/app-0.18.13.asar.gz",
-   "sha256": "5260f5bddcc717a3ceca10d5e80f5296090713d566cd53f3e137fa5899432f1d",
-   "size": 368991,
+   "version": "0.18.14",
+   "url": "payload/app-0.18.14.asar.gz",
+   "sha256": "ec6551a18d2145bf03d2f98e030f238525bd86382769968382179ff8230dedbb",
+   "size": 368992,
    "gz": true
   },
   {
@@ -21,10 +21,10 @@
   },
   {
    "name": "FontShokTool.exe",
-   "version": "0.18.13",
-   "url": "payload/FontShokTool-0.18.13.exe.gz",
-   "sha256": "4b9dffafede6d648eb4be08629d0d160ecb129f567bc900fefe068ec995d1d7f",
-   "size": 3611178,
+   "version": "0.18.14",
+   "url": "payload/FontShokTool-0.18.14.exe.gz",
+   "sha256": "4d7a069b7b03f25d976045044c03e6b26e480ab8264caee794e9c7176c0f104a",
+   "size": 3612952,
    "gz": true
   }
  ]
