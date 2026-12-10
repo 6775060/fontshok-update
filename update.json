@@ -1,14 +1,14 @@
 {
  "engine": 1,
- "version": "0.18.15",
- "notes": "סימן ₪ בשדות המחיר של חלון הרכישה (כמו פלינקו) + כפתור תיקון למוצר קיים",
+ "version": "0.18.16",
+ "notes": "עיצוב בפס המבצעים (מודגש, סגול) נשמר באתר",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.15",
-   "url": "payload/app-0.18.15.asar.gz",
-   "sha256": "061fe5ed5ab3c14782320bddf84add464a78233a334d5541c70cd47df53b0aef",
-   "size": 368990,
+   "version": "0.18.16",
+   "url": "payload/app-0.18.16.asar.gz",
+   "sha256": "c2b4676254ad2a8ed82e08c499b40c98cf5c691c30588165d1592c645ad9e27e",
+   "size": 368992,
    "gz": true
   },
   {
@@ -21,10 +21,10 @@
   },
   {
    "name": "FontShokTool.exe",
-   "version": "0.18.15",
-   "url": "payload/FontShokTool-0.18.15.exe.gz",
-   "sha256": "3066e113d47ea93f3f4d591312a789c0b44de59232c0a9aac399b863b0709aa4",
-   "size": 3615066,
+   "version": "0.18.16",
+   "url": "payload/FontShokTool-0.18.16.exe.gz",
+   "sha256": "b188dbfa7ea2eac1a07e4e2e6309270a50e7de79ae9e2a8b0de3bed3558a3d1b",
+   "size": 3615069,
    "gz": true
   }
  ]
