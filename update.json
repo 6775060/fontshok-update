@@ -1,14 +1,14 @@
 {
  "engine": 1,
- "version": "0.18.3",
- "notes": "הפס בראש האתר: עיצוב ברור, שחור מודגש וסגול עם דוגמה",
+ "version": "0.18.4",
+ "notes": "גרירה רק מהידית, פס נשלט וברור",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.3",
-   "url": "payload/app-0.18.3.asar.gz",
-   "sha256": "b24f77e1b7bdd0378a3df1d9e2f6ebc974f33ae7cebc806f84b0d96fd9e3913d",
-   "size": 368990,
+   "version": "0.18.4",
+   "url": "payload/app-0.18.4.asar.gz",
+   "sha256": "fa524cb7a9bb9e6622383f2de4ef8510eb36721b18b7be2f6ed5d805b9d6d9cb",
+   "size": 368993,
    "gz": true
   },
   {
@@ -21,10 +21,10 @@
   },
   {
    "name": "FontShokTool.exe",
-   "version": "0.18.3",
-   "url": "payload/FontShokTool-0.18.3.exe.gz",
-   "sha256": "0f13c6c5263ceafc5cc3ad1439f62d1bbf92cc4a05bb45048a3eb8f87107d902",
-   "size": 3579773,
+   "version": "0.18.4",
+   "url": "payload/FontShokTool-0.18.4.exe.gz",
+   "sha256": "d23122040b67cdd3716db3892902ed31d4b327401641a40354ada2565c38b96a",
+   "size": 3579829,
    "gz": true
   }
  ]
