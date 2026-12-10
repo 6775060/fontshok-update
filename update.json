@@ -1,0 +1,31 @@
+{
+ "engine": 1,
+ "version": "0.18.2",
+ "notes": "עדכונים בלי מפתח: מאגר ציבורי קטן",
+ "files": [
+  {
+   "name": "app.asar",
+   "version": "0.18.2",
+   "url": "payload/app-0.18.2.asar.gz",
+   "sha256": "98ba04880567ec4f72ce54fac1eac07699bf8b3b738a60d09e77f5ab115b5dc6",
+   "size": 368992,
+   "gz": true
+  },
+  {
+   "name": "FontShok.exe",
+   "version": "0.18.2",
+   "url": "payload/FontShok-0.18.2.exe.gz",
+   "sha256": "29577979037e9eb42538ef98a66f6f038d939b83f84fcdc0f1595494aea79fd7",
+   "size": 13144499,
+   "gz": true
+  },
+  {
+   "name": "FontShokTool.exe",
+   "version": "0.18.2",
+   "url": "payload/FontShokTool-0.18.2.exe.gz",
+   "sha256": "7953967c42f351156c46e06cfd65bb6fa8215eb880e9876228d289175539b8a1",
+   "size": 3578900,
+   "gz": true
+  }
+ ]
+}
