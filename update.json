@@ -1,13 +1,13 @@
 {
  "engine": 1,
- "version": "0.18.4",
- "notes": "גרירה רק מהידית, פס נשלט וברור",
+ "version": "0.18.5",
+ "notes": "עיצוב טקסט באייקונים: B, צבע, ניקוי",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.4",
-   "url": "payload/app-0.18.4.asar.gz",
-   "sha256": "fa524cb7a9bb9e6622383f2de4ef8510eb36721b18b7be2f6ed5d805b9d6d9cb",
+   "version": "0.18.5",
+   "url": "payload/app-0.18.5.asar.gz",
+   "sha256": "df046e757db0b01a6b917134b62d412f4220cd739d266be1b06db4537153e085",
    "size": 368993,
    "gz": true
   },
@@ -21,10 +21,10 @@
   },
   {
    "name": "FontShokTool.exe",
-   "version": "0.18.4",
-   "url": "payload/FontShokTool-0.18.4.exe.gz",
-   "sha256": "d23122040b67cdd3716db3892902ed31d4b327401641a40354ada2565c38b96a",
-   "size": 3579829,
+   "version": "0.18.5",
+   "url": "payload/FontShokTool-0.18.5.exe.gz",
+   "sha256": "794d83b3aa8b783fa9f9e2e884f568eb94e2465d0b2059ae0cb1d31b876b62cf",
+   "size": 3580268,
    "gz": true
   }
  ]
