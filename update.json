@@ -1,14 +1,14 @@
 {
  "engine": 1,
- "version": "0.18.9",
- "notes": "הפס: תיבות סגורות, עריכה אחת בכל פעם",
+ "version": "0.18.10",
+ "notes": "העיצוב נשמר בתיבה גם אחרי חזרה",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.9",
-   "url": "payload/app-0.18.9.asar.gz",
-   "sha256": "c3443b45185100d9c70c72ce4362f768cc06b738588541af8d7cb6286611ec20",
-   "size": 368993,
+   "version": "0.18.10",
+   "url": "payload/app-0.18.10.asar.gz",
+   "sha256": "5349bd5851626b55b6ec1afb56a13b2db0113fc4611eee1c54fb0bafd7c103c9",
+   "size": 368992,
    "gz": true
   },
   {
@@ -21,10 +21,10 @@
   },
   {
    "name": "FontShokTool.exe",
-   "version": "0.18.9",
-   "url": "payload/FontShokTool-0.18.9.exe.gz",
-   "sha256": "bf27d2a2b23b93f97386c58ec7bb4965a31e99d88e6b6080cfcdf3d69f527690",
-   "size": 3584725,
+   "version": "0.18.10",
+   "url": "payload/FontShokTool-0.18.10.exe.gz",
+   "sha256": "8920f593427cae8ef6251d7fd4452622c6240a7468bc9eedfdc35b55768c61bd",
+   "size": 3586778,
    "gz": true
   }
  ]
