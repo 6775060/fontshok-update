@@ -1,14 +1,14 @@
 {
  "engine": 1,
- "version": "0.18.14",
- "notes": "מוצר חדש: מילוי מוצר קיים וריק (נקסוס), סידור רווחים בטופס",
+ "version": "0.18.15",
+ "notes": "סימן ₪ בשדות המחיר של חלון הרכישה (כמו פלינקו) + כפתור תיקון למוצר קיים",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.14",
-   "url": "payload/app-0.18.14.asar.gz",
-   "sha256": "ec6551a18d2145bf03d2f98e030f238525bd86382769968382179ff8230dedbb",
-   "size": 368992,
+   "version": "0.18.15",
+   "url": "payload/app-0.18.15.asar.gz",
+   "sha256": "061fe5ed5ab3c14782320bddf84add464a78233a334d5541c70cd47df53b0aef",
+   "size": 368990,
    "gz": true
   },
   {
@@ -21,10 +21,10 @@
   },
   {
    "name": "FontShokTool.exe",
-   "version": "0.18.14",
-   "url": "payload/FontShokTool-0.18.14.exe.gz",
-   "sha256": "4d7a069b7b03f25d976045044c03e6b26e480ab8264caee794e9c7176c0f104a",
-   "size": 3612952,
+   "version": "0.18.15",
+   "url": "payload/FontShokTool-0.18.15.exe.gz",
+   "sha256": "3066e113d47ea93f3f4d591312a789c0b44de59232c0a9aac399b863b0709aa4",
+   "size": 3615066,
    "gz": true
   }
  ]
