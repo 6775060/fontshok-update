@@ -1,14 +1,14 @@
 {
  "engine": 1,
- "version": "0.18.18",
- "notes": "כרטיס 8: זיהוי קובץ שנמחק מהאתר + הצבעה על קובץ קיים במדיה",
+ "version": "0.18.19",
+ "notes": "מינויים: הנחה כמבצע (המחיר הרגיל נשאר מחוק) + תצוגת שלושת הכרטיסים",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.18",
-   "url": "payload/app-0.18.18.asar.gz",
-   "sha256": "da5b5fe039b7bad32013e80d02982df1b46122928f86dca55e276af4231c91b0",
-   "size": 368990,
+   "version": "0.18.19",
+   "url": "payload/app-0.18.19.asar.gz",
+   "sha256": "50511d87f180d908baebeeed92d174d70004e63da36c38f0f5147afc5fb7b555",
+   "size": 368993,
    "gz": true
   },
   {
@@ -21,10 +21,10 @@
   },
   {
    "name": "FontShokTool.exe",
-   "version": "0.18.18",
-   "url": "payload/FontShokTool-0.18.18.exe.gz",
-   "sha256": "b715c0f7057bd5c193057253ad3706ea74d5eb67e564ad4fb7f36315c59215b5",
-   "size": 3627765,
+   "version": "0.18.19",
+   "url": "payload/FontShokTool-0.18.19.exe.gz",
+   "sha256": "3289531b213d885420811f06dcd7986ab5af00ca34551537aeced52f0eb9a4b2",
+   "size": 3629238,
    "gz": true
   }
  ]
