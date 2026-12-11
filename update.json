@@ -1,13 +1,13 @@
 {
  "engine": 1,
- "version": "0.18.19",
- "notes": "מינויים: הנחה כמבצע (המחיר הרגיל נשאר מחוק) + תצוגת שלושת הכרטיסים",
+ "version": "0.18.20",
+ "notes": "עמוד המינויים: שליטה בטקסטים, תוויות, הסתרה וסדר (דורש סניפט v9)",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.19",
-   "url": "payload/app-0.18.19.asar.gz",
-   "sha256": "50511d87f180d908baebeeed92d174d70004e63da36c38f0f5147afc5fb7b555",
+   "version": "0.18.20",
+   "url": "payload/app-0.18.20.asar.gz",
+   "sha256": "3e7c438a19d2b5870200a93d9f4858e21e7b54e4b41a61f565f9f9be48bfd56b",
    "size": 368993,
    "gz": true
   },
@@ -21,10 +21,10 @@
   },
   {
    "name": "FontShokTool.exe",
-   "version": "0.18.19",
-   "url": "payload/FontShokTool-0.18.19.exe.gz",
-   "sha256": "3289531b213d885420811f06dcd7986ab5af00ca34551537aeced52f0eb9a4b2",
-   "size": 3629238,
+   "version": "0.18.20",
+   "url": "payload/FontShokTool-0.18.20.exe.gz",
+   "sha256": "1feecdca55edfbe89bebeced6e2e7be68fc0e18fff4aba8fdc851e811ea5a663",
+   "size": 3633442,
    "gz": true
   }
  ]
