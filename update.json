@@ -1,14 +1,14 @@
 {
  "engine": 1,
- "version": "0.18.17",
- "notes": "כרטיס 8: קובץ הפונט בעמוד הפונט (זיהוי, גיבוי, החלפה באותה כתובת)",
+ "version": "0.18.18",
+ "notes": "כרטיס 8: זיהוי קובץ שנמחק מהאתר + הצבעה על קובץ קיים במדיה",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.17",
-   "url": "payload/app-0.18.17.asar.gz",
-   "sha256": "0e96236df0ae3fb4e7031c0ca803c212d060f3509126c3776c2d82de1ee3f18d",
-   "size": 368994,
+   "version": "0.18.18",
+   "url": "payload/app-0.18.18.asar.gz",
+   "sha256": "da5b5fe039b7bad32013e80d02982df1b46122928f86dca55e276af4231c91b0",
+   "size": 368990,
    "gz": true
   },
   {
@@ -21,10 +21,10 @@
   },
   {
    "name": "FontShokTool.exe",
-   "version": "0.18.17",
-   "url": "payload/FontShokTool-0.18.17.exe.gz",
-   "sha256": "79640d3b7c0ea43fd828ce9d9a04de0c8cb93ef48440b119983e7417da0f298e",
-   "size": 3624179,
+   "version": "0.18.18",
+   "url": "payload/FontShokTool-0.18.18.exe.gz",
+   "sha256": "b715c0f7057bd5c193057253ad3706ea74d5eb67e564ad4fb7f36315c59215b5",
+   "size": 3627765,
    "gz": true
   }
  ]
