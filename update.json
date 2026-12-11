@@ -1,13 +1,13 @@
 {
  "engine": 1,
- "version": "0.18.20",
- "notes": "עמוד המינויים: שליטה בטקסטים, תוויות, הסתרה וסדר (דורש סניפט v9)",
+ "version": "0.18.21",
+ "notes": "עמוד המינויים: כפתור טעינת הטקסטים הקיימים מהעמוד",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.20",
-   "url": "payload/app-0.18.20.asar.gz",
-   "sha256": "3e7c438a19d2b5870200a93d9f4858e21e7b54e4b41a61f565f9f9be48bfd56b",
+   "version": "0.18.21",
+   "url": "payload/app-0.18.21.asar.gz",
+   "sha256": "18851cd5ea95210f6c722b6a3d3c7570ed52873c6349570258dbcf94284be365",
    "size": 368993,
    "gz": true
   },
@@ -21,10 +21,10 @@
   },
   {
    "name": "FontShokTool.exe",
-   "version": "0.18.20",
-   "url": "payload/FontShokTool-0.18.20.exe.gz",
-   "sha256": "1feecdca55edfbe89bebeced6e2e7be68fc0e18fff4aba8fdc851e811ea5a663",
-   "size": 3633442,
+   "version": "0.18.21",
+   "url": "payload/FontShokTool-0.18.21.exe.gz",
+   "sha256": "9b7da74ea106a1c14a5f02bdc893ccd48947ccecadd16dacf42a3a2437aa5f04",
+   "size": 3660996,
    "gz": true
   }
  ]
