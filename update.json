@@ -1,14 +1,14 @@
 {
  "engine": 1,
- "version": "0.18.22",
- "notes": "מינויים: תאריך סיום למבצע (נשמר במוצר, הבאנרים קוראים אותו)",
+ "version": "0.18.23",
+ "notes": "מחירים: מינוי אקדמיק (מוצר 14168) עם מבצע ותאריך סיום",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.22",
-   "url": "payload/app-0.18.22.asar.gz",
-   "sha256": "c6f919976391862e139e01cde06e29d2039ebf2e83f92ea5397c34820c2e119d",
-   "size": 368991,
+   "version": "0.18.23",
+   "url": "payload/app-0.18.23.asar.gz",
+   "sha256": "ed4d1b0ac6e0dd38e0d575ea3417ee27de05d640a422f61b40ac3b7d72cb2677",
+   "size": 368994,
    "gz": true
   },
   {
@@ -21,10 +21,10 @@
   },
   {
    "name": "FontShokTool.exe",
-   "version": "0.18.22",
-   "url": "payload/FontShokTool-0.18.22.exe.gz",
-   "sha256": "ffb3faa07fb1ffcbe4b824b6fdd20746a3a39e592c0132045ab481aa096a09fc",
-   "size": 3661534,
+   "version": "0.18.23",
+   "url": "payload/FontShokTool-0.18.23.exe.gz",
+   "sha256": "e3a4a9be2c65d9f070b651a15eb5766501e59fc03cada4fadea7cd518c8830e9",
+   "size": 3667051,
    "gz": true
   }
  ]
