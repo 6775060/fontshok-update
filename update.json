@@ -1,14 +1,14 @@
 {
  "engine": 1,
- "version": "0.18.21",
- "notes": "עמוד המינויים: כפתור טעינת הטקסטים הקיימים מהעמוד",
+ "version": "0.18.22",
+ "notes": "מינויים: תאריך סיום למבצע (נשמר במוצר, הבאנרים קוראים אותו)",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.21",
-   "url": "payload/app-0.18.21.asar.gz",
-   "sha256": "18851cd5ea95210f6c722b6a3d3c7570ed52873c6349570258dbcf94284be365",
-   "size": 368993,
+   "version": "0.18.22",
+   "url": "payload/app-0.18.22.asar.gz",
+   "sha256": "c6f919976391862e139e01cde06e29d2039ebf2e83f92ea5397c34820c2e119d",
+   "size": 368991,
    "gz": true
   },
   {
@@ -21,10 +21,10 @@
   },
   {
    "name": "FontShokTool.exe",
-   "version": "0.18.21",
-   "url": "payload/FontShokTool-0.18.21.exe.gz",
-   "sha256": "9b7da74ea106a1c14a5f02bdc893ccd48947ccecadd16dacf42a3a2437aa5f04",
-   "size": 3660996,
+   "version": "0.18.22",
+   "url": "payload/FontShokTool-0.18.22.exe.gz",
+   "sha256": "ffb3faa07fb1ffcbe4b824b6fdd20746a3a39e592c0132045ab481aa096a09fc",
+   "size": 3661534,
    "gz": true
   }
  ]
