@@ -97,7 +97,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:50
 .actionbar{position:sticky;bottom:0;z-index:5;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-panel);box-shadow:0 -6px 18px rgba(27,24,38,.07);padding:10px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .actionbar .end{margin-inline-start:auto;display:flex;gap:8px}
 .overlay{position:fixed;inset:0;background:rgba(27,24,38,.32);z-index:20;display:flex}
-.side{margin-inline-start:auto;width:min(440px,100%);background:var(--surface);height:100%;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.side{position:relative;margin-inline-start:auto;width:min(var(--sidew,440px),100%);background:var(--surface);height:100%;box-shadow:var(--shadow);display:flex;flex-direction:column}
 .overlay:has(.side.float){background:none;pointer-events:none}.side.float{pointer-events:auto;border-inline-start:1px solid var(--border)}
 .side header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
 .side .body{padding:16px 20px;overflow:auto;display:flex;flex-direction:column;gap:14px}
@@ -123,7 +123,9 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:50
 .grip{cursor:grab;color:var(--text-3);font-size:16px;user-select:none}
 .iconbtn{all:unset;box-sizing:border-box;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:6px;color:var(--text-2);border:1px solid var(--border)}.iconbtn:hover{border-color:var(--brand);color:var(--brand)}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form .full{grid-column:1/-1}
-.field.area{height:auto;min-height:84px;padding:8px 10px;width:100%;resize:vertical}
+.field.area{height:auto;min-height:84px;padding:8px 10px;width:100%;max-width:100%;resize:both}.field.area.grow{min-height:44px;height:44px}
+.side .grab{position:absolute;inset-block:0;inset-inline-start:-4px;width:9px;cursor:ew-resize;z-index:2}.side .grab:hover{background:var(--brand);opacity:.25}
+@media (max-width:860px){.side .grab{display:none}}
 .form .field{width:100%}
 em{font-style:normal;color:var(--brand);font-weight:600}
 .stripprev.light{background:#F4F0E8;color:var(--text);border:1px solid var(--border)}.stripprev.light em{color:var(--brand)}
@@ -268,6 +270,8 @@ async function loadMore() {
   if (!LIVE.ready) return;
   one("pulse/get", r => { state.strips = null; LIVE.pulse = r; LIVE.pulseErr = r.ready ? "" : "הפס עוד לא מוכן לשליטה מהתוכנה."; }, e => { LIVE.pulse = null; LIVE.pulseErr = e; });
   one("plans/frompage", r => { LIVE.plans = r; LIVE.plansErr = ""; }, e => { LIVE.plans = null; LIVE.plansErr = e; });
+  one("plans/get", r => { LIVE.plansSaved = r; LIVE.plansSavedErr = ""; }, e => { LIVE.plansSaved = null; LIVE.plansSavedErr = e; });
+  loadHist();
 }
 const scanTag = x => tag(x.group === "ok" ? "ok" : x.group === "bad" ? "bad" : x.group === "closed" ? "" : "warn", (x.group === "ok" ? "● " : x.group === "bad" ? "✗ " : x.group === "closed" ? "○ " : "▲ ") + esc(x.label));
 const scanReal = () => LIVE.on && LIVE.scan;
@@ -417,7 +421,7 @@ const VIEWS = {
   },
   system() {
     const t = curTab("system", "בריאות וחיבורים"), h = head("מערכת", LIVE.on ? demoTag() : "") + tabs("system", ["בריאות וחיבורים","היסטוריה","עדכונים","הגדרות"]);
-    if (t === "היסטוריה") return h + `<div class="filters"><select class="field" aria-label="אזור"><option>אזור: הכול</option><option>פונטים</option><option>חנות</option><option>לקוחות ורישוי</option><option>שיווק</option></select><select class="field" aria-label="היכן"><option>היכן: הכול</option><option>באתר</option><option>במחשב</option></select><input class="field" placeholder="חיפוש בהיסטוריה" aria-label="חיפוש בהיסטוריה"></div>
+    if (t === "היסטוריה") return h + histReal() + (LIVE.on ? `<h3>הדגמה של המסך המלא</h3>` : "") + `<div class="filters"><select class="field" aria-label="אזור"><option>אזור: הכול</option><option>פונטים</option><option>חנות</option><option>לקוחות ורישוי</option><option>שיווק</option></select><select class="field" aria-label="היכן"><option>היכן: הכול</option><option>באתר</option><option>במחשב</option></select><input class="field" placeholder="חיפוש בהיסטוריה" aria-label="חיפוש בהיסטוריה"></div>
       ${tbl(["מתי","אזור","מה השתנה","היכן","תוצאה",""], state.history.map(x => [`<span style="color:var(--text-3)">${x.t}</span>`, x.area, esc(x.what), x.where, tag(x.res === "הצליח" ? "ok" : "bad", (x.res === "הצליח" ? "● " : "✗ ") + x.res), x.undo ? btn("שחזור", P, "quiet") : `<span class="sub">אין שחזור</span>`]))}
       ${note("\"שחזור\" מופיע רק בפעולות שאפשר באמת לשחזר.")}`;
     if (t === "עדכונים") return h + `<section class="card"><h3>התוכנה מעודכנת</h3>${kv([["גרסה נוכחית", ltr("0.18.23")],["נבדק לאחרונה","היום, 12:41"]])}<div class="foot">${btn("בדיקה עכשיו", P)}</div></section>
@@ -485,7 +489,7 @@ const SUBVIEWS = {
       <div class="filters">${btn("שכפול הפס", `data-st="dup"`)}${L.length > 1 ? btn("מחיקת הפס", `data-st="del"`, "quiet") : ""}</div></section>
     <p class="sec">כך הפס ייראה</p>${prev(S)}
     <section class="panel">${rows.map((p, i) => state.pulseOpen === i ? `<div class="rowcard" style="align-items:flex-start;flex-direction:column"><div class="line" style="width:100%"><b>שורה ${i + 1}</b>${tag("", esc(p.kind))}<span class="end">${btn("סגירה", `data-pulse="-1"`, "quiet")}</span></div>
-      ${p.own ? `<label class="f" style="width:100%">הטקסט של השורה<input class="field" data-stf="text" data-k="${p.key}" value="${esc(p.text)}" placeholder="מה שיוצג בפס"></label>` : ""}<label class="f" style="width:100%">${p.own ? "תבנית (לרוב לא צריך לגעת)" : "ניסוח השורה"}<input class="field" data-stf="tpl" data-k="${p.key}" value="${esc(p.tpl)}" aria-label="תבנית השורה"></label>
+      ${p.own ? `<label class="f" style="width:100%">הטקסט של השורה<textarea class="field area grow" data-stf="text" data-k="${p.key}" placeholder="מה שיוצג בפס">${esc(p.text)}</textarea></label>` : ""}<label class="f" style="width:100%">${p.own ? "תבנית (לרוב לא צריך לגעת)" : "ניסוח השורה"}<textarea class="field area grow" data-stf="tpl" data-k="${p.key}" aria-label="תבנית השורה">${esc(p.tpl)}</textarea></label>
       <div class="filters"><span class="sub">הוספה לניסוח:</span>${(p.own ? [["**מודגש**","מודגש"],["^^סגול^^","סגול"]] : [["{font}","שם הפונט"],["{pct}","אחוז"],["{chip}","תגית"],["{until}","עד תאריך"],["**מודגש**","מודגש"],["^^סגול^^","סגול"]]).map(([v, l]) => btn(l, `data-st="ins" data-k="${p.key}" data-v="${esc(v)}" data-own="${p.own ? 1 : ""}"`, "quiet")).join("")}</div>
       ${p.own ? `<div class="form" style="width:100%"><label class="f">קישור (לא חובה)<input class="field" dir="ltr" data-stf="url" data-k="${p.key}" value="${esc(p.url)}"></label><label class="f">להציג עד<input class="field" type="date" data-stf="until" data-k="${p.key}" value="${esc(p.until)}"></label></div>` : `<p class="sub">שורה שהאתר יוצר לבד (מבצע, גרסה או פונט חדש). אפשר לשנות את הניסוח, להסתיר ולשנות את הסדר.</p>`}
       <div class="filters" style="width:100%;justify-content:flex-end">${p.own ? btn("מחיקת השורה", `data-st="rowdel" data-k="${p.key}"`, "quiet") : ""}${btn("שמירת השורה", `data-pulse="-1" data-saved="1"`, "primary")}</div></div>`
@@ -493,14 +497,15 @@ const SUBVIEWS = {
     <div class="filters">${btn("+ שורה חדשה", `data-st="rowadd"`)}</div>
     ${L.length > 1 ? `<p class="sec">כל הפסים</p>` + L.map(x => `<p class="sub">${esc(x.name)} · ${x.pages.map(k => (PAGES.find(q => q[0] === k) || [0, k])[1]).join(", ") || "לא מוצג"}</p>${prev(x)}`).join("") : ""}
     <div class="actionbar"><span class="sub">כל שינוי נשמר מיד כטיוטה במחשב הזה. שליחה לאתר עוד לא פעילה.</span><span class="end">${btn("איפוס לפי האתר", `data-st="reset"`)}</span></div>`; },
-  plans: () => { const L = LIVE.on ? LIVE.plans : null, pg = (L && L.page) || {}, pl = (L && L.plans) || {};
+  plans: () => { const L = LIVE.on ? (LIVE.plans ? plansBase() : null) : null, pg = (L && L.page) || {}, pl = (L && L.plans) || {}, can = LIVE.on && L && LIVE.plansSaved && window.studioData.write;
     const D = {desk: ["דסקטופ","למעצבים גרפיים וסטודיואים","להצטרפות לדסקטופ",false,"כל פונטי הפרימיום בספרייה\nמינוי דסקטופ · OTF/TTF\nפרינט, סושיאל, מצגות ותנועה\nממשקים ב־Figma, XD, Sketch\nעד 3 מחשבים\n!הטמעה באתרים ובאפליקציות"], web: ["וובסטופ","למעצבי אתרים וסוכנויות דיגיטל","להצטרפות לוובסטופ",true,"כל פונטי הפרימיום בספרייה\nוובפונט + דסקטופ · WOFF, OTF, TTF\n3 אתרים חדשים בכל חודש ללקוחות שלכם\nהאתרים נשארים מכוסים גם אחרי סיום המינוי\nממשקים, פרינט, סושיאל ותנועה\nשיתוף הקבצים עם מפתח האתר"], extra: ["אקסטרה","לסוכנויות, מיתוג ופרסום","להצטרפות לאקסטרה",false,"כל פונטי הפרימיום בספרייה\nוובפונט, אפליקציה ודסקטופ\nאתרים ללא הגבלה\nאפליקציות ללא הגבלה – הורדות ומשתמשים\nעד 10 מחשבים (יותר, לפי הצעת מחיר)\nשיתוף עם מפתחים חיצוניים"]};
-    const v = (k, d) => L ? (pg[k] || "") : d;
-    const card = k => { const p = pl[k], d = D[k], feats = p ? (p.features || []).map(f => (f.off ? "!" : "") + f.text).join("\n") : d[4];
-      return `<section class="card"><h3>${esc(p ? p.title || d[0] : d[0])}</h3>${field("שם התוכנית", p ? p.title || "" : d[0])}${field("סרט", p ? p.ribbon || "" : d[3] ? "★ המסלול המומלץ" : "")}${field("שורת קהל", p ? p.for || "" : d[1])}${field("טקסט הכפתור", p ? p.cta_label || "" : d[2])}${field("תווית ההנחה (ריק = אוטומטי)", "")}${field("סדר", "")}${check("התוכנית המומלצת", p ? !!p.is_pick : d[3])}${check("להסתיר את התוכנית")}<label class="f">יתרונות, שורה לכל יתרון (שורה שמתחילה ב־! מסומנת כלא כלולה)<textarea class="field area" style="min-height:170px">${esc(feats)}</textarea></label></section>`; };
-    return crumb("store", "עמוד המינויים") + head("עמוד המינויים", LIVE.on ? (L ? realTag() : "") : "") + (LIVE.on && !L ? note(esc(LIVE.plansErr || "קורא את הטקסטים מהעמוד…"), LIVE.plansErr ? "warn" : "info") : "") + `<section class="card"><h3>כללי</h3><div class="form">${field("תגית עליונה", v("hero_pill", "● כל ספריית פונטשוק · תשלום חודשי"))}${field("כותרת", v("h1", "תוכניות מינוי לפונטים רב־לשוניים"))}${field("המשך הכותרת (צבעוני)", v("h1_em", "מסלול מדויק לכל סוג עבודה"))}${field("הערת החודש במתנה", v("save_note", "חודש מתנה בשנתי"))}<label class="f full">פסקת פתיחה<textarea class="field area">${esc(v("lead", "רישיון אחד ברור לכל הפונטים בספריית פונטשוק: דסקטופ לעיצוב גרפי, וובסטופ לאתרים ולדסקטופ, ואקסטרה לשימוש ללא הגבלה."))}</textarea></label></div>${check("להסתיר את טבלת ההשוואה")}${check("להסתיר את השאלות הנפוצות")}</section>
+    const v = (k, d) => L ? (pg[k] || "") : d, f = (label, key, val, cls = "") => `<label class="f ${cls}">${label}<input class="field" data-pl="${key}" data-lb="${esc(label)}" value="${esc(val)}"></label>`, c = (label, key, on) => `<label class="check"><input type="checkbox" data-pl="${key}" data-lb="${esc(label)}" ${on ? "checked" : ""}> ${label}</label>`;
+    const card = k => { const p = pl[k], d = D[k], nm = p ? p.title || d[0] : d[0], feats = p ? (p.features || []).map(x => (x.off ? "!" : "") + x.text).join("\n") : d[4], lb = t => nm + ": " + t;
+      return `<section class="card"><h3>${esc(nm)}</h3>${f("שם התוכנית", k + ".title", p ? p.title || "" : d[0]).replace('data-lb="שם התוכנית"', `data-lb="${esc(lb("שם"))}"`)}${f("סרט", k + ".ribbon", p ? p.ribbon || "" : d[3] ? "★ המסלול המומלץ" : "").replace('data-lb="סרט"', `data-lb="${esc(lb("סרט"))}"`)}${f("שורת קהל", k + ".for", p ? p.for || "" : d[1]).replace('data-lb="שורת קהל"', `data-lb="${esc(lb("שורת קהל"))}"`)}${f("טקסט הכפתור", k + ".cta_label", p ? p.cta_label || "" : d[2]).replace('data-lb="טקסט הכפתור"', `data-lb="${esc(lb("כפתור"))}"`)}${f("תווית ההנחה (ריק = אוטומטי)", k + ".badge_text", p ? p.badge_text || "" : "").replace(/data-lb="[^"]*"/, `data-lb="${esc(lb("תווית ההנחה"))}"`)}${f("סדר", k + ".order", p && p.order !== undefined ? p.order : "").replace('data-lb="סדר"', `data-lb="${esc(lb("סדר"))}"`)}${c("התוכנית המומלצת", k + ".is_pick", p ? !!p.is_pick : d[3]).replace(/data-lb="[^"]*"/, `data-lb="${esc(lb("מומלצת"))}"`)}${c("להסתיר את התוכנית", k + ".hidden", p ? !!p.hidden : false).replace(/data-lb="[^"]*"/, `data-lb="${esc(lb("מוסתרת"))}"`)}<label class="f">יתרונות, שורה לכל יתרון (שורה שמתחילה ב־! מסומנת כלא כלולה)<textarea class="field area" style="min-height:170px" data-pl="${k}.features" data-lb="${esc(lb("יתרונות"))}">${esc(feats)}</textarea></label></section>`; };
+    return crumb("store", "עמוד המינויים") + head("עמוד המינויים", LIVE.on ? (L ? tag("ok", can ? "● נתונים אמיתיים · שמירה לאתר פעילה" : "● נתונים אמיתיים · קריאה בלבד") : "") : "") + (LIVE.on && !L ? note(esc(LIVE.plansErr || "קורא את הטקסטים מהעמוד…"), LIVE.plansErr ? "warn" : "info") : "") + (LIVE.on && L && !LIVE.plansSaved ? note(esc(LIVE.plansSavedErr || "בודק אם אפשר לשמור לאתר…"), LIVE.plansSavedErr ? "warn" : "info") : "") + `<section class="card"><h3>כללי</h3><div class="form">${f("תגית עליונה", "page.hero_pill", v("hero_pill", "● כל ספריית פונטשוק · תשלום חודשי"))}${f("כותרת", "page.h1", v("h1", "תוכניות מינוי לפונטים רב־לשוניים"))}${f("המשך הכותרת (צבעוני)", "page.h1_em", v("h1_em", "מסלול מדויק לכל סוג עבודה"))}${f("הערת החודש במתנה", "page.save_note", v("save_note", "חודש מתנה בשנתי"))}<label class="f full">פסקת פתיחה<textarea class="field area" data-pl="page.lead" data-lb="פסקת פתיחה">${esc(v("lead", "רישיון אחד ברור לכל הפונטים בספריית פונטשוק: דסקטופ לעיצוב גרפי, וובסטופ לאתרים ולדסקטופ, ואקסטרה לשימוש ללא הגבלה."))}</textarea></label></div>${c("להסתיר את טבלת ההשוואה", "page.hide_compare", !!pg.hide_compare)}${c("להסתיר את השאלות הנפוצות", "page.hide_faq", !!pg.hide_faq)}</section>
     <div class="grid3">${["desk","web","extra"].map(card).join("")}</div>
-    ${note("הטופס תמיד מתמלא במה שמוצג באתר עכשיו, כולל כל היתרונות, כך שמשנים רק את מה שרוצים. המחירים לא כאן: הם מגיעים מהמינויים.")}${savebar()}`; },
+    ${note("הטופס תמיד מתמלא במה שמוצג באתר עכשיו, כולל כל היתרונות, כך שמשנים רק את מה שרוצים. המחירים לא כאן: הם מגיעים מהמינויים.")}
+    <div class="actionbar"><span class="sub">${can ? "השמירה שולחת לאתר רק אחרי חלון סיכום ואישור שלך. הגרסה הקודמת נשמרת, ואפשר לשחזר אותה מההיסטוריה." : LIVE.on ? "שמירה לאתר עוד לא זמינה כאן." : "בדפדפן זו הדגמה בלבד."}</span><span class="end">${btn("ביטול", `data-back="1"`)}${btn("סיכום ושמירה באתר", `data-act="plans-save"`, "primary")}</span></div>`; },
   soon: () => crumb("store", "\"בקרוב\" בדף הבית") + head("\"בקרוב\" בדף הבית") + `<section class="panel">${row(`<b>נקסוס</b><span>המקום שבו קווים נפגשים</span>`, tag("ok","● מוצג") + btn("הסתרה", P, "quiet") + btn("עריכה", P, "quiet"))}${row(`<b>נקסוס</b><span>נקסוס פירושו צומת</span>`, tag("","מוסתר") + btn("הצגה", P, "quiet") + btn("עריכה", P, "quiet"), "dim")}</section>
     <section class="card"><h3>שורה חדשה</h3><div class="form">${sel("קובץ הפונט (מהתיקייה)", ["Talent_Fs-VF.woff2 · משתנה"])}${field("שם הפונט בעברית", "טאלנט")}${field("שם באנגלית (רשות)", "Talent", `dir="ltr"`)}${sel("משקל", ["משתנה 100 עד 900"])}${field("מיקום בין השורות (רשות)", "", `placeholder="בסוף"`)}<label class="f full">המשפט בשורה<textarea class="field area" placeholder="משפט קצר שמראה את הפונט במיטבו"></textarea></label></div>${check("להציג באתר מיד", true)}</section>${savebar()}`,
   table: () => crumb("store", "החלה מטבלה") + head("החלה מטבלה") + `<section class="card"><label class="f">הדבקת הטבלה (CSV או Markdown)<textarea class="field area" style="min-height:140px;direction:ltr;text-align:left">sub:desktop,,monthly,288,199,\nsub:webstop,,monthly,388,269,</textarea></label><div class="foot">${btn("בדיקת הטבלה", P)}</div></section>${note("אחרי הבדיקה מוצגת טבלת לפני ואחרי, והשינוי נכנס ל\"ממתין לאישור\".")}${savebar()}`,
@@ -519,7 +524,7 @@ function render() {
   $("openTray").innerHTML = `<span class="lbl">ממתין לאישור</span> <b>▲ ${state.tray.length}</b>`;
   $("view").innerHTML = state.sub ? SUBVIEWS[state.sub]() : VIEWS[state.area]();
   if (LIVE.on) {
-    $("pbar").textContent = "גרסת קריאה בלבד. אמיתיים: פונטים, מחירים, מינויים, פס המבצעים, עמוד המינויים, לקוחות, דומיינים וסריקות. כל מסך מסומן. שום פעולה לא נשלחת לאתר."; $("foot").innerHTML = "גרסת קריאה 0.4.2<br>בלי כתיבה לאתר";
+    $("pbar").textContent = "נתונים אמיתיים בכל מסך מסומן. שליחה לאתר פעילה רק בעמוד המינויים, ורק אחרי חלון סיכום ואישור שלך. שאר המסכים לקריאה בלבד."; $("foot").innerHTML = "גרסה 0.5.0<br>כתיבה: עמוד המינויים בלבד";
     const c = $("conn"); c.className = "tag " + (LIVE.ready ? "ok" : LIVE.loading ? "" : "warn");
     c.innerHTML = `<span aria-hidden="true">${LIVE.ready ? "●" : LIVE.loading ? "○" : "▲"}</span><span class="lbl">${LIVE.ready ? "האתר מחובר" : LIVE.loading ? "בודק חיבור…" : "האתר לא מחובר"}</span>`;
   }
@@ -530,7 +535,7 @@ let lastFocus = null;
 function openLayer(html) { if (!$("layer").innerHTML) lastFocus = document.activeElement; $("layer").innerHTML = `<div class="overlay" data-close="1">${html}</div>`; const f = $("layer").querySelector("input,button"); if (f) f.focus(); }
 function closeLayer() { $("layer").innerHTML = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
 function toast(msg) { document.querySelectorAll(".toast").forEach(t => t.remove()); const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 4200); }
-const side = (label, title, body) => `<aside class="side${/פרטי (אתר|שורה)/.test(label) ? " float" : ""}" dir="rtl" role="dialog" aria-label="${label}"><header>${title}<button class="x" data-close="1" aria-label="סגירה">×</button></header><div class="body">${body}</div></aside>`;
+const side = (label, title, body) => `<aside class="side${/פרטי (אתר|שורה)/.test(label) ? " float" : ""}" dir="rtl" role="dialog" aria-label="${label}"><div class="grab" title="גרירה לשינוי הרוחב"></div><header>${title}<button class="x" data-close="1" aria-label="סגירה">×</button></header><div class="body">${body}</div></aside>`;
 const ptabs = list => `<div class="tabs">${list.map(t => `<button aria-selected="${t === state.ptab}" data-ptab="${t}">${t}</button>`).join("")}</div>`;
 
 function fontPanel(id) { state.pf = id; const f = FONTS.find(x => x.id === id), t = state.ptab;
@@ -583,7 +588,7 @@ function stripAct(el) { const L = strips(), S = L[state.strip || 0], a = el.data
   if (a === "rowdel") { const n = xn(el.dataset.k), fix = k => /^x:/.test(k) ? (xn(k) === n ? null : xn(k) > n ? "x:" + (xn(k) - 1) : k) : k; S.extra.splice(n, 1); S.order = S.order.map(fix).filter(Boolean); S.hide = S.hide.map(fix).filter(Boolean); state.pulseOpen = -1; }
   if (a === "ins") { const k = el.dataset.k; if (el.dataset.own) S.extra[xn(k)].text = (S.extra[xn(k)].text + " " + el.dataset.v).trim(); else S.labels[k] = ((S.labels[k] || pulseModel(S).find(p => p.key === k).tpl) + " " + el.dataset.v).trim(); }
   saveStrips(); render(); }
-function stripField(t) { const S = strips()[state.strip || 0], f = t.dataset.stf, k = t.dataset.k;
+function stripField(t) { const S = strips()[state.strip || 0], f = t.dataset.stf, k = t.dataset.k; if (t.tagName === "TEXTAREA") t.value = t.value.replace(/\s*\n\s*/g, " ");
   if (f === "name" || f === "style") S[f] = t.value;
   else if (f === "page") S.pages = t.checked ? [...new Set([...S.pages, k])] : S.pages.filter(x => x !== k);
   else if (f === "tpl") { if (t.value.trim()) S.labels[k] = t.value; else delete S.labels[k]; }
@@ -596,6 +601,36 @@ async function updFlow() { const D = window.studioData; if (!D || !D.updateCheck
   openLayer(`<div class="dialog" dir="rtl" role="dialog" aria-label="עדכון"><h3>יש עדכון: גרסה ${esc(r.version)}</h3>${note(esc(r.notes) || "שיפורים במסכים")}<p class="sub">ההתקנה לוקחת כמה שניות, והתוכנה נפתחת מחדש לבד.</p><div class="filters" style="justify-content:flex-end">${btn("לא עכשיו", `data-close="1"`)}${btn("להתקין עכשיו", `data-act="upd-go"`, "primary")}</div></div>`); }
 async function updGo() { closeLayer(); toast("מוריד את העדכון…"); const r = await window.studioData.updateApply(); toast(r.error ? r.error : "העדכון הותקן. המסכים נטענים מחדש."); }
 function showVer() { const D = window.studioData, el = $("updver"); if (el && D && D.version) D.version().then(v => { const e2 = $("updver"); if (e2) e2.textContent = "הגרסה המותקנת: " + v.version + (v.version !== v.program ? " (קובץ התוכנה: " + v.program + ")" : ""); }); }
+// ---- the plans page: the first real write. Nothing leaves before the summary dialog is confirmed.
+function plansBase() { const r = JSON.parse(JSON.stringify(LIVE.plans || {})), kp = (LIVE.plansSaved || {}).page || {}, kl = (LIVE.plansSaved || {}).plans || {}; r.page = r.page || {}; r.plans = r.plans || {};
+  if (kp.hide_compare) r.page.hide_compare = true; if (kp.hide_faq) r.page.hide_faq = true;
+  ["desk","web","extra"].forEach(k => { const o = kl[k] || {}, n = r.plans[k] = r.plans[k] || {}; ["order","hidden","badge_text"].forEach(x => { if (o[x] !== undefined) n[x] = o[x]; }); }); return r; }
+function plansCollect() { const g = id => document.querySelector(`[data-pl="${id}"]`), v = id => (g(id).value || "").trim(), c = id => g(id).checked, page = {}, plans = {};
+  ["hero_pill","h1","h1_em","lead","save_note"].forEach(k => { if (v("page." + k)) page[k] = v("page." + k); });
+  if (c("page.hide_compare")) page.hide_compare = true; if (c("page.hide_faq")) page.hide_faq = true;
+  ["desk","web","extra"].forEach(k => { const p = {}; ["title","ribbon","for","cta_label","badge_text"].forEach(x => { if (v(k + "." + x)) p[x] = v(k + "." + x); });
+    if (v(k + ".order") !== "" && !isNaN(+v(k + ".order"))) p.order = +v(k + ".order"); if (c(k + ".hidden")) p.hidden = true; if (c(k + ".is_pick")) p.is_pick = true;
+    const feats = g(k + ".features").value.split("\n").map(x => x.trim()).filter(Boolean).map(x => x.startsWith("!") ? {text: x.slice(1).trim(), off: true} : {text: x, off: false}).filter(x => x.text);
+    if (feats.length) p.features = feats; if (Object.keys(p).length) plans[k] = p; });
+  return {page, plans}; }
+function plansSave() { const els = [...document.querySelectorAll("[data-pl]")], cut = t => { t = String(t).replace(/\s+/g, " "); return t.length > 70 ? t.slice(0, 70) + "…" : t || "(ריק)"; };
+  const ch = els.filter(e => e.type === "checkbox" ? e.checked !== e.defaultChecked : e.value.trim() !== e.defaultValue.trim()).map(e => e.type === "checkbox" ? [e.dataset.lb, e.defaultChecked ? "כן" : "לא", e.checked ? "כן" : "לא"] : [e.dataset.lb, cut(e.defaultValue), cut(e.value)]);
+  if (!ch.length) return toast("לא שינית כלום. אין מה לשלוח.");
+  const d = plansCollect(); if (["desk","web","extra"].filter(k => d.plans[k] && d.plans[k].is_pick).length > 1) return toast("רק תוכנית אחת יכולה להיות מומלצת.");
+  const can = LIVE.on && LIVE.plansSaved && window.studioData.write; state.plansPending = {d, n: ch.length};
+  openLayer(`<div class="dialog" dir="rtl" role="dialog" aria-label="שליחה לאתר"><h3>שמירה בעמוד המינויים</h3><p class="sub">${ch.length} שינויים יישלחו לעמוד המינויים החי. שום דבר לא ישתנה לפני שתאשר.</p>${tbl(["שדה","היום","אחרי"], ch.map(x => [esc(x[0]), esc(x[1]), `<b>${esc(x[2])}</b>`]))}${note(can ? "✓ ההגדרות הקודמות נשמרות, ואפשר לשחזר אותן מ: מערכת ← היסטוריה." : "בדפדפן זו הדגמה בלבד. שום דבר לא נשלח.", can ? "" : "warn")}<div class="filters" style="justify-content:flex-end">${btn("ביטול", `data-close="1"`)}${can ? btn("לשלוח לאתר", `data-act="plans-go"`, "primary") : ""}</div></div>`); }
+async function sendWrite(name, body, about, okMsg) { closeLayer(); toast("שולח לאתר…"); const r = await window.studioData.write(name, body, true, about); await loadHist();
+  if (r.error) { openLayer(`<div class="dialog" dir="rtl" role="dialog" aria-label="שגיאה"><h3>השליחה לא הצליחה</h3>${note(esc(r.error), "warn")}<p class="sub">בודקים את העמוד באתר לפני ששולחים שוב.</p><div class="filters" style="justify-content:flex-end">${btn("סגירה", `data-close="1"`)}</div></div>`); return false; }
+  toast(okMsg); return true; }
+async function plansGo() { const p = state.plansPending; if (!p) return; state.plansPending = null;
+  if (await sendWrite("plans/set", {data: p.d}, {area: "חנות", what: "עמוד המינויים: " + p.n + " שינויים", target: "האתר", undo: {name: "plans/set", body: {data: LIVE.plansSaved || {}}}}, "נשמר באתר. קורא מחדש את העמוד…")) { LIVE.plans = null; render(); loadMore(); } }
+async function loadHist() { const D = window.studioData; if (!D || !D.history) return; try { state.hist = await D.history(); } catch { state.hist = []; } if (state.area === "system") render(); }
+function histUndo(i) { const h = (state.hist || [])[i]; if (!h || !h.undo) return; state.undoPending = h;
+  openLayer(`<div class="dialog" dir="rtl" role="dialog" aria-label="שחזור"><h3>שחזור המצב הקודם</h3><p class="sub">ההגדרות שהיו לפני "${esc(h.what)}" יישלחו שוב לאתר.</p>${note("גם השחזור נרשם בהיסטוריה, ואפשר לבטל אותו.")}<div class="filters" style="justify-content:flex-end">${btn("ביטול", `data-close="1"`)}${btn("לשחזר באתר", `data-act="undo-go"`, "primary")}</div></div>`); }
+async function undoGo() { const h = state.undoPending; if (!h) return; state.undoPending = null;
+  if (await sendWrite(h.undo.name, h.undo.body, {area: h.area, what: "שחזור: " + h.what, target: "האתר", undo: h.name === "plans/set" ? {name: "plans/set", body: {data: LIVE.plansSaved || {}}} : null}, "שוחזר. קורא מחדש…")) { LIVE.plans = null; render(); loadMore(); } }
+const histReal = () => { const H = state.hist; if (!H) return ""; const dt = t => { const d = new Date(t); return isNaN(d) ? "" : d.toLocaleString("he-IL", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}); };
+  return `<h3>מה נשלח מהתוכנה הזאת</h3>` + (H.length ? tbl(["מתי","אזור","מה השתנה","היכן","תוצאה",""], H.slice(0, 100).map((x, i) => [dt(x.at), esc(x.area), esc(x.what), esc(x.target), x.ok ? tag("ok", "✓ הצליח") : tag("bad", "✗ נכשל") + (x.error ? ` <span class="sub">${esc(x.error)}</span>` : ""), x.ok && x.undo ? btn("שחזור", `data-act="hist-undo" data-i="${i}"`, "quiet") : ""])) : `<p class="empty">עוד לא נשלח שום דבר מהתוכנה הזאת.</p>`); };
 function trayPanel() {
   openLayer(side("ממתין לאישור", `<h3>ממתין לאישור (${state.tray.length})</h3>`, state.tray.length ? state.tray.map(t => `<section class="card"><div class="line"><h3>${esc(t.title)}</h3><span class="end">${tag("warn","▲ ממתין לאישור")}</span></div>${kv([["יעד", `${t.target} · ${t.count}`],["סיכום", esc(t.summary)],["אפשר לשחזר", t.undo ? "כן" : "לא"]])}<div class="foot">${btn("ביטול הטיוטה", `data-drop="${t.id}"`, "quiet")}${btn("לסיכום ושליחה", `data-send="${t.id}"`, "primary")}</div></section>`).join("") + `<p class="sub">שולחים קבוצת שינויים אחת בכל פעם. אין שליחה של הכול יחד.</p>` : `<p class="empty">אין שינויים שמחכים לאישור.</p>`)); }
 function confirmSend(id) { const t = state.tray.find(x => x.id === id);
@@ -635,6 +670,10 @@ document.addEventListener("click", e => {
   if (el.dataset.drop) { state.tray = state.tray.filter(t => t.id !== el.dataset.drop); render(); trayPanel(); return toast("הטיוטה בוטלה. שום דבר לא נשלח."); }
   if (el.dataset.confirm) { const t = state.tray.find(x => x.id === el.dataset.confirm); state.tray = state.tray.filter(x => x !== t); state.history.unshift({t:"עכשיו", area:"חנות", what: t.title + ": " + t.count, where:"באתר", res:"הצליח", undo: t.undo}); closeLayer(); render(); return toast(LIVE.on ? "הדגמה בלבד: בשלב הזה התוכנה קוראת מהאתר ולא כותבת אליו. שום דבר לא נשלח." : "נשלח (בהדגמה בלבד). בתוכנה האמיתית האתר יתעדכן עכשיו."); }
   const a = el.dataset.act;
+  if (a === "plans-save") return plansSave();
+  if (a === "plans-go") return plansGo();
+  if (a === "hist-undo") return histUndo(+el.dataset.i);
+  if (a === "undo-go") return undoGo();
   if (a === "upd") return updFlow();
   if (a === "upd-go") return updGo();
   if (a === "tray") return trayPanel();
@@ -660,6 +699,13 @@ const start = (location.hash || "").slice(1); if (AREAS.some(a => a[0] === start
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (AREAS.some(a => a[0] === h) && h !== state.area) { state.area = h; state.sub = ""; render(); } });
 render();
 loadLive();
+
+// the side panel can be dragged wider or narrower; the width is remembered on this computer
+try { const w = +localStorage.getItem("fs-sidew"); if (w) document.documentElement.style.setProperty("--sidew", w + "px"); } catch { /* the default width */ }
+document.addEventListener("pointerdown", e => { if (!e.target.classList || !e.target.classList.contains("grab")) return; e.preventDefault();
+  const move = ev => { const w = Math.max(320, Math.min(innerWidth * 0.9, ev.clientX)); document.documentElement.style.setProperty("--sidew", w + "px"); try { localStorage.setItem("fs-sidew", Math.round(w)); } catch { /* this session only */ } };
+  const up = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", up); document.body.style.userSelect = ""; };
+  document.body.style.userSelect = "none"; addEventListener("pointermove", move); addEventListener("pointerup", up); });
 
 </script>
 

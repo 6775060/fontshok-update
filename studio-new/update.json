@@ -1,8 +1,8 @@
 {
-  "version": "0.4.2",
+  "version": "0.5.0",
   "engine": 2,
-  "sha256": "d2e75446972abc735b54a3359cb3abe8457b367cba8858755c01ec61e07d7a64",
-  "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/index-0.4.2.html",
-  "notes": "פסי מבצעים: כמה פסים, בהיר או כהה, בחירת עמודים ושכפול. סריקות עם סינון וחלונית צד. עדכון מתוך התוכנה.",
-  "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.4.2.exe"
+  "sha256": "fc92f1008fd6b234fbac7005ae99883956b38df1e70465cd22294a09c9a7d7f1",
+  "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/index-0.5.0.html",
+  "notes": "עמוד המינויים: שמירה אמיתית לאתר אחרי חלון סיכום ואישור, עם היסטוריה ושחזור. גרירה להרחבת חלונית הצד ושדות טקסט.",
+  "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.5.0.exe"
 }
