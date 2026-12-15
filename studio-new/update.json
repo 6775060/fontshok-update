@@ -1,8 +1,8 @@
 {
-  "version": "0.5.0",
+  "version": "0.5.1",
   "engine": 2,
-  "sha256": "fc92f1008fd6b234fbac7005ae99883956b38df1e70465cd22294a09c9a7d7f1",
-  "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/index-0.5.0.html",
-  "notes": "עמוד המינויים: שמירה אמיתית לאתר אחרי חלון סיכום ואישור, עם היסטוריה ושחזור. גרירה להרחבת חלונית הצד ושדות טקסט.",
+  "sha256": "44255c89297f436543a3911699af85d61f81010341094fa49ea5881fe63ba5a5",
+  "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/index-0.5.1.html",
+  "notes": "פסי מבצעים: פס אחד לכל עמוד, עם אזהרה כשיש כפילות. עמוד המינויים: שמירה אמיתית לאתר, היסטוריה ושחזור.",
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.5.0.exe"
 }

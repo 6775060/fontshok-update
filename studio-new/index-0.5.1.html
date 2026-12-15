@@ -478,12 +478,12 @@ const SUBVIEWS = {
   pulse: () => { const real = LIVE.on;
     if (real && !(LIVE.pulse && LIVE.pulse.ready)) return crumb("store", "פסי מבצעים") + head("פסי מבצעים", realTag()) + note(esc(LIVE.pulseErr || "קורא את הפס מהאתר…"), LIVE.pulseErr ? "warn" : "info");
     const L = strips(); state.strip = Math.min(state.strip || 0, L.length - 1); const S = L[state.strip], rows = pulseModel(S);
-    const busy = PAGES.slice(0, 3).filter(([k]) => L.filter(x => x.pages.includes(k) || x.pages.includes("all")).length > 2).map(x => x[1]);
+    const busy = PAGES.slice(0, 3).filter(([k]) => L.filter(x => x.pages.includes(k) || x.pages.includes("all")).length > 1).map(k => k[1] + " (יוצג: " + (L.find(x => x.pages.includes(k[0]) || x.pages.includes("all")).name || "הפס הראשון") + ")");
     const prev = x => `<div class="stripprev ${x.style === "dark" ? "" : "light"}">${pulseModel(x).filter(p => !p.hidden).map(p => `<span>${p.html}</span>`).join("") || "הפס ריק"}</div>`;
     return crumb("store", "פסי מבצעים") + head("פסי מבצעים", real ? realTag() : "") +
-    note("היום האתר מציג פס אחד, בהיר, בדף הבית. פסים נוספים, פס כהה ובחירת עמודים נשמרים כאן כטיוטה במחשב, ויפעלו באתר אחרי עדכון הספרייה (בהכנה) ואישור שלך.", "info") +
+    note("לכל עמוד פס אחד משלו: למשל מבצע אחד בדף הבית ומידע אחר בעמוד המינויים. היום האתר מציג פס אחד, בהיר, בדף הבית. פסים נוספים, פס כהה ובחירת עמודים נשמרים כאן כטיוטה במחשב, ויפעלו באתר אחרי עדכון הספרייה (בהכנה) ואישור שלך.", "info") +
     `<div class="tabs">${L.map((x, n) => `<button aria-selected="${n === state.strip}" data-st="pick" data-i="${n}">${esc(x.name || "פס " + (n + 1))} ${x.style === "dark" ? "●" : "○"}</button>`).join("")}<button data-st="add">+ פס חדש</button></div>` +
-    (busy.length ? note("יותר משני פסים מוגדרים ל: " + busy.join(", ") + ". האתר יציג רק את שני הראשונים.", "warn") : "") +
+    (busy.length ? note("בכל עמוד מוצג פס אחד: הראשון ברשימה שמתאים לעמוד. יותר מפס אחד מוגדר ל: " + busy.join(", ") + ".", "warn") : "") +
     `<section class="card"><h3>הגדרות הפס</h3><div class="form"><label class="f">שם הפס<input class="field" data-stf="name" value="${esc(S.name)}"></label><label class="f">סגנון<select class="field" data-stf="style"><option value="light" ${S.style !== "dark" ? "selected" : ""}>בהיר (כמו בדף הבית)</option><option value="dark" ${S.style === "dark" ? "selected" : ""}>כהה</option></select></label></div>
       <p class="sub">איפה להציג</p><div class="filters">${PAGES.map(([k, l]) => `<label class="check"><input type="checkbox" data-stf="page" data-k="${k}" ${S.pages.includes(k) ? "checked" : ""}> ${l}</label>`).join("")}</div>
       <div class="filters">${btn("שכפול הפס", `data-st="dup"`)}${L.length > 1 ? btn("מחיקת הפס", `data-st="del"`, "quiet") : ""}</div></section>
@@ -524,7 +524,7 @@ function render() {
   $("openTray").innerHTML = `<span class="lbl">ממתין לאישור</span> <b>▲ ${state.tray.length}</b>`;
   $("view").innerHTML = state.sub ? SUBVIEWS[state.sub]() : VIEWS[state.area]();
   if (LIVE.on) {
-    $("pbar").textContent = "נתונים אמיתיים בכל מסך מסומן. שליחה לאתר פעילה רק בעמוד המינויים, ורק אחרי חלון סיכום ואישור שלך. שאר המסכים לקריאה בלבד."; $("foot").innerHTML = "גרסה 0.5.0<br>כתיבה: עמוד המינויים בלבד";
+    $("pbar").textContent = "נתונים אמיתיים בכל מסך מסומן. שליחה לאתר פעילה רק בעמוד המינויים, ורק אחרי חלון סיכום ואישור שלך. שאר המסכים לקריאה בלבד."; $("foot").innerHTML = "גרסה 0.5.1<br>כתיבה: עמוד המינויים בלבד";
     const c = $("conn"); c.className = "tag " + (LIVE.ready ? "ok" : LIVE.loading ? "" : "warn");
     c.innerHTML = `<span aria-hidden="true">${LIVE.ready ? "●" : LIVE.loading ? "○" : "▲"}</span><span class="lbl">${LIVE.ready ? "האתר מחובר" : LIVE.loading ? "בודק חיבור…" : "האתר לא מחובר"}</span>`;
   }
