@@ -481,7 +481,7 @@ const SUBVIEWS = {
     const busy = PAGES.slice(0, 3).filter(([k]) => L.filter(x => x.pages.includes(k) || x.pages.includes("all")).length > 1).map(k => k[1] + " (יוצג: " + (L.find(x => x.pages.includes(k[0]) || x.pages.includes("all")).name || "הפס הראשון") + ")");
     const prev = x => `<div class="stripprev ${x.style === "dark" ? "" : "light"}">${pulseModel(x).filter(p => !p.hidden).map(p => `<span>${p.html}</span>`).join("") || "הפס ריק"}</div>`;
     return crumb("store", "פסי מבצעים") + head("פסי מבצעים", real ? realTag() : "") +
-    note("לכל עמוד פס אחד משלו: למשל מבצע אחד בדף הבית ומידע אחר בעמוד המינויים. היום האתר מציג פס אחד, בהיר, בדף הבית. פסים נוספים, פס כהה ובחירת עמודים נשמרים כאן כטיוטה במחשב, ויפעלו באתר אחרי עדכון הספרייה (בהכנה) ואישור שלך.", "info") +
+    note("לכל עמוד פס אחד משלו: למשל מבצע אחד בדף הבית ומידע אחר בעמוד המינויים. השינויים נשמרים כטיוטה במחשב, ונשלחים לאתר רק בלחיצה על \"סיכום ושמירה באתר\".", "info") +
     `<div class="tabs">${L.map((x, n) => `<button aria-selected="${n === state.strip}" data-st="pick" data-i="${n}">${esc(x.name || "פס " + (n + 1))} ${x.style === "dark" ? "●" : "○"}</button>`).join("")}<button data-st="add">+ פס חדש</button></div>` +
     (busy.length ? note("בכל עמוד מוצג פס אחד: הראשון ברשימה שמתאים לעמוד. יותר מפס אחד מוגדר ל: " + busy.join(", ") + ".", "warn") : "") +
     `<section class="card"><h3>הגדרות הפס</h3><div class="form"><label class="f">שם הפס<input class="field" data-stf="name" value="${esc(S.name)}"></label><label class="f">סגנון<select class="field" data-stf="style"><option value="light" ${S.style !== "dark" ? "selected" : ""}>בהיר (כמו בדף הבית)</option><option value="dark" ${S.style === "dark" ? "selected" : ""}>כהה</option></select></label></div>
@@ -496,7 +496,7 @@ const SUBVIEWS = {
       : row(`<span>${p.html}</span>${tag("", esc(p.kind))}`, `${p.hidden ? tag("","מוסתרת") : ""}<button class="iconbtn" title="למעלה" data-st="up" data-i="${i}" ${i ? "" : "disabled"}>↑</button><button class="iconbtn" title="למטה" data-st="down" data-i="${i}" ${i < rows.length - 1 ? "" : "disabled"}>↓</button>${btn(p.hidden ? "הצגה" : "הסתרה", `data-st="hide" data-k="${p.key}"`, "quiet")}${btn("עריכה", `data-pulse="${i}"`, "quiet")}`, p.hidden ? "dim" : "")).join("") || `<p class="empty">אין שורות בפס.</p>`}</section>
     <div class="filters">${btn("+ שורה חדשה", `data-st="rowadd"`)}</div>
     ${L.length > 1 ? `<p class="sec">כל הפסים</p>` + L.map(x => `<p class="sub">${esc(x.name)} · ${x.pages.map(k => (PAGES.find(q => q[0] === k) || [0, k])[1]).join(", ") || "לא מוצג"}</p>${prev(x)}`).join("") : ""}
-    <div class="actionbar"><span class="sub">כל שינוי נשמר מיד כטיוטה במחשב הזה. שליחה לאתר עוד לא פעילה.</span><span class="end">${btn("איפוס לפי האתר", `data-st="reset"`)}</span></div>`; },
+    <div class="actionbar"><span class="sub">כל שינוי נשמר מיד כטיוטה במחשב הזה. לאתר זה נשלח רק אחרי חלון סיכום ואישור שלך.</span><span class="end">${btn("איפוס לפי האתר", `data-st="reset"`)}${btn("סיכום ושמירה באתר", `data-act="strips-save"`, "primary")}</span></div>`; },
   plans: () => { const L = LIVE.on ? (LIVE.plans ? plansBase() : null) : null, pg = (L && L.page) || {}, pl = (L && L.plans) || {}, can = LIVE.on && L && LIVE.plansSaved && window.studioData.write;
     const D = {desk: ["דסקטופ","למעצבים גרפיים וסטודיואים","להצטרפות לדסקטופ",false,"כל פונטי הפרימיום בספרייה\nמינוי דסקטופ · OTF/TTF\nפרינט, סושיאל, מצגות ותנועה\nממשקים ב־Figma, XD, Sketch\nעד 3 מחשבים\n!הטמעה באתרים ובאפליקציות"], web: ["וובסטופ","למעצבי אתרים וסוכנויות דיגיטל","להצטרפות לוובסטופ",true,"כל פונטי הפרימיום בספרייה\nוובפונט + דסקטופ · WOFF, OTF, TTF\n3 אתרים חדשים בכל חודש ללקוחות שלכם\nהאתרים נשארים מכוסים גם אחרי סיום המינוי\nממשקים, פרינט, סושיאל ותנועה\nשיתוף הקבצים עם מפתח האתר"], extra: ["אקסטרה","לסוכנויות, מיתוג ופרסום","להצטרפות לאקסטרה",false,"כל פונטי הפרימיום בספרייה\nוובפונט, אפליקציה ודסקטופ\nאתרים ללא הגבלה\nאפליקציות ללא הגבלה – הורדות ומשתמשים\nעד 10 מחשבים (יותר, לפי הצעת מחיר)\nשיתוף עם מפתחים חיצוניים"]};
     const v = (k, d) => L ? (pg[k] || "") : d, f = (label, key, val, cls = "") => `<label class="f ${cls}">${label}<input class="field" data-pl="${key}" data-lb="${esc(label)}" value="${esc(val)}"></label>`, c = (label, key, on) => `<label class="check"><input type="checkbox" data-pl="${key}" data-lb="${esc(label)}" ${on ? "checked" : ""}> ${label}</label>`;
@@ -524,7 +524,7 @@ function render() {
   $("openTray").innerHTML = `<span class="lbl">ממתין לאישור</span> <b>▲ ${state.tray.length}</b>`;
   $("view").innerHTML = state.sub ? SUBVIEWS[state.sub]() : VIEWS[state.area]();
   if (LIVE.on) {
-    $("pbar").textContent = "נתונים אמיתיים בכל מסך מסומן. שליחה לאתר פעילה רק בעמוד המינויים, ורק אחרי חלון סיכום ואישור שלך. שאר המסכים לקריאה בלבד."; $("foot").innerHTML = "גרסה 0.5.1<br>כתיבה: עמוד המינויים בלבד";
+    $("pbar").textContent = "נתונים אמיתיים בכל מסך מסומן. שליחה לאתר פעילה בעמוד המינויים ובפסי המבצעים, ורק אחרי חלון סיכום ואישור שלך. שאר המסכים לקריאה בלבד."; $("foot").innerHTML = "גרסה 0.6.0<br>כתיבה: עמוד המינויים ופסי המבצעים";
     const c = $("conn"); c.className = "tag " + (LIVE.ready ? "ok" : LIVE.loading ? "" : "warn");
     c.innerHTML = `<span aria-hidden="true">${LIVE.ready ? "●" : LIVE.loading ? "○" : "▲"}</span><span class="lbl">${LIVE.ready ? "האתר מחובר" : LIVE.loading ? "בודק חיבור…" : "האתר לא מחובר"}</span>`;
   }
@@ -624,11 +624,23 @@ async function sendWrite(name, body, about, okMsg) { closeLayer(); toast("שול
   toast(okMsg); return true; }
 async function plansGo() { const p = state.plansPending; if (!p) return; state.plansPending = null;
   if (await sendWrite("plans/set", {data: p.d}, {area: "חנות", what: "עמוד המינויים: " + p.n + " שינויים", target: "האתר", undo: {name: "plans/set", body: {data: LIVE.plansSaved || {}}}}, "נשמר באתר. קורא מחדש את העמוד…")) { LIVE.plans = null; render(); loadMore(); } }
+// ---- the strips: sent as they are in the draft; the first strip that shows at home is also written the old way, for a site that knows one strip only
+function stripsAdmin() { const L = strips(), h = L.find(x => x.pages.includes("home") || x.pages.includes("all")) || {hide: [], order: [], extra: [], labels: {}, chips: {}, pages: []};
+  return {hide: h.hide, order: h.order, extra: h.extra, labels: h.labels, chips: h.chips, pages: h.pages, strips: L}; }
+function stripsSave() { const L = strips(), can = LIVE.on && window.studioData.write, pg = x => x.pages.map(k => (PAGES.find(q => q[0] === k) || [0, k])[1]).join(", ") || "לא מוצג בשום עמוד";
+  if (L.some(x => x.extra.some(e => !String(e.text || "").trim()))) return toast("יש שורה שלך בלי טקסט. ממלאים אותה או מוחקים אותה.");
+  openLayer(`<div class="dialog" dir="rtl" role="dialog" aria-label="שליחה לאתר"><h3>שמירת הפסים באתר</h3><p class="sub">${L.length} פסים יישלחו לאתר החי. שום דבר לא ישתנה לפני שתאשר.</p>${tbl(["פס","סגנון","איפה מוצג","שורות מוצגות"], L.map(x => [esc(x.name), x.style === "dark" ? "כהה" : "בהיר", esc(pg(x)), pulseModel(x).filter(p => !p.hidden).length]))}${note(can ? "✓ ההגדרות הקודמות נשמרות, ואפשר לשחזר אותן מ: מערכת ← היסטוריה." : "בדפדפן זו הדגמה בלבד. שום דבר לא נשלח.", can ? "" : "warn")}<div class="filters" style="justify-content:flex-end">${btn("ביטול", `data-close="1"`)}${can ? btn("לשלוח לאתר", `data-act="strips-go"`, "primary") : ""}</div></div>`); }
+async function stripsGo() { const n = strips().length, prev = (LIVE.pulse || {}).admin || {}, D = window.studioData; closeLayer(); toast("שולח לאתר…");
+  const r = await D.write("pulse/set", {admin: stripsAdmin()}, true, {area: "חנות", what: "פסי מבצעים: " + n + " פסים", target: "האתר", undo: {name: "pulse/set", body: {admin: prev}}}); await loadHist();
+  if (r.error) return openLayer(`<div class="dialog" dir="rtl" role="dialog" aria-label="שגיאה"><h3>השליחה לא הצליחה</h3>${note(esc(r.error), "warn")}<div class="filters" style="justify-content:flex-end">${btn("סגירה", `data-close="1"`)}</div></div>`);
+  const kept = ((r.admin || {}).strips || []).length;
+  if (kept !== n) return openLayer(`<div class="dialog" dir="rtl" role="dialog" aria-label="נשמר חלקית"><h3>נשמר רק פס דף הבית</h3>${note("האתר שמר את השורות של פס דף הבית, אבל עוד לא יודע לשמור כמה פסים, סגנון ועמודים. צריך לעדכן באתר את קטע הקוד של הכלי לגרסה 10. הטיוטה שלך נשארת במחשב.", "warn")}<div class="filters" style="justify-content:flex-end">${btn("סגירה", `data-close="1"`)}</div></div>`);
+  try { localStorage.removeItem("fs-strips"); } catch { /* nothing kept */ } state.strips = null; LIVE.pulse = r; render(); toast("הפסים נשמרו באתר."); }
 async function loadHist() { const D = window.studioData; if (!D || !D.history) return; try { state.hist = await D.history(); } catch { state.hist = []; } if (state.area === "system") render(); }
 function histUndo(i) { const h = (state.hist || [])[i]; if (!h || !h.undo) return; state.undoPending = h;
   openLayer(`<div class="dialog" dir="rtl" role="dialog" aria-label="שחזור"><h3>שחזור המצב הקודם</h3><p class="sub">ההגדרות שהיו לפני "${esc(h.what)}" יישלחו שוב לאתר.</p>${note("גם השחזור נרשם בהיסטוריה, ואפשר לבטל אותו.")}<div class="filters" style="justify-content:flex-end">${btn("ביטול", `data-close="1"`)}${btn("לשחזר באתר", `data-act="undo-go"`, "primary")}</div></div>`); }
 async function undoGo() { const h = state.undoPending; if (!h) return; state.undoPending = null;
-  if (await sendWrite(h.undo.name, h.undo.body, {area: h.area, what: "שחזור: " + h.what, target: "האתר", undo: h.name === "plans/set" ? {name: "plans/set", body: {data: LIVE.plansSaved || {}}} : null}, "שוחזר. קורא מחדש…")) { LIVE.plans = null; render(); loadMore(); } }
+  if (await sendWrite(h.undo.name, h.undo.body, {area: h.area, what: "שחזור: " + h.what, target: "האתר", undo: h.name === "plans/set" ? {name: "plans/set", body: {data: LIVE.plansSaved || {}}} : h.name === "pulse/set" ? {name: "pulse/set", body: {admin: (LIVE.pulse || {}).admin || {}}} : null}, "שוחזר. קורא מחדש…")) { if (h.name === "pulse/set") { try { localStorage.removeItem("fs-strips"); } catch { /* nothing kept */ } state.strips = null; } LIVE.plans = null; render(); loadMore(); } }
 const histReal = () => { const H = state.hist; if (!H) return ""; const dt = t => { const d = new Date(t); return isNaN(d) ? "" : d.toLocaleString("he-IL", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}); };
   return `<h3>מה נשלח מהתוכנה הזאת</h3>` + (H.length ? tbl(["מתי","אזור","מה השתנה","היכן","תוצאה",""], H.slice(0, 100).map((x, i) => [dt(x.at), esc(x.area), esc(x.what), esc(x.target), x.ok ? tag("ok", "✓ הצליח") : tag("bad", "✗ נכשל") + (x.error ? ` <span class="sub">${esc(x.error)}</span>` : ""), x.ok && x.undo ? btn("שחזור", `data-act="hist-undo" data-i="${i}"`, "quiet") : ""])) : `<p class="empty">עוד לא נשלח שום דבר מהתוכנה הזאת.</p>`); };
 function trayPanel() {
@@ -670,6 +682,8 @@ document.addEventListener("click", e => {
   if (el.dataset.drop) { state.tray = state.tray.filter(t => t.id !== el.dataset.drop); render(); trayPanel(); return toast("הטיוטה בוטלה. שום דבר לא נשלח."); }
   if (el.dataset.confirm) { const t = state.tray.find(x => x.id === el.dataset.confirm); state.tray = state.tray.filter(x => x !== t); state.history.unshift({t:"עכשיו", area:"חנות", what: t.title + ": " + t.count, where:"באתר", res:"הצליח", undo: t.undo}); closeLayer(); render(); return toast(LIVE.on ? "הדגמה בלבד: בשלב הזה התוכנה קוראת מהאתר ולא כותבת אליו. שום דבר לא נשלח." : "נשלח (בהדגמה בלבד). בתוכנה האמיתית האתר יתעדכן עכשיו."); }
   const a = el.dataset.act;
+  if (a === "strips-save") return stripsSave();
+  if (a === "strips-go") return stripsGo();
   if (a === "plans-save") return plansSave();
   if (a === "plans-go") return plansGo();
   if (a === "hist-undo") return histUndo(+el.dataset.i);
