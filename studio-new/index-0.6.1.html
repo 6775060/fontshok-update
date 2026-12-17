@@ -490,7 +490,7 @@ const SUBVIEWS = {
     <p class="sec">כך הפס ייראה</p>${prev(S)}
     <section class="panel">${rows.map((p, i) => state.pulseOpen === i ? `<div class="rowcard" style="align-items:flex-start;flex-direction:column"><div class="line" style="width:100%"><b>שורה ${i + 1}</b>${tag("", esc(p.kind))}<span class="end">${btn("סגירה", `data-pulse="-1"`, "quiet")}</span></div>
       ${p.own ? `<label class="f" style="width:100%">הטקסט של השורה<textarea class="field area grow" data-stf="text" data-k="${p.key}" placeholder="מה שיוצג בפס">${esc(p.text)}</textarea></label>` : ""}<label class="f" style="width:100%">${p.own ? "תבנית (לרוב לא צריך לגעת)" : "ניסוח השורה"}<textarea class="field area grow" data-stf="tpl" data-k="${p.key}" aria-label="תבנית השורה">${esc(p.tpl)}</textarea></label>
-      <div class="filters"><span class="sub">הוספה לניסוח:</span>${(p.own ? [["**מודגש**","מודגש"],["^^סגול^^","סגול"]] : [["{font}","שם הפונט"],["{pct}","אחוז"],["{chip}","תגית"],["{until}","עד תאריך"],["**מודגש**","מודגש"],["^^סגול^^","סגול"]]).map(([v, l]) => btn(l, `data-st="ins" data-k="${p.key}" data-v="${esc(v)}" data-own="${p.own ? 1 : ""}"`, "quiet")).join("")}</div>
+      <div class="filters fmtbar"><button class="iconbtn" data-fmt="b" title="מודגש: מסמנים מילים ולוחצים"><b>B</b></button><button class="iconbtn" data-fmt="a" title="סגול: מסמנים מילים ולוחצים" style="color:var(--brand)"><b>A</b></button><button class="iconbtn" data-fmt="x" title="ניקוי עיצוב מהמילים המסומנות, או מכל השורה">Tx</button>${p.own ? "" : [["{font}","שם הפונט"],["{pct}","אחוז"],["{chip}","תגית"],["{until}","עד תאריך"]].map(([v, l]) => `<button class="btn quiet" data-fmt="ins" data-v="${v}">${l}</button>`).join("")}<span class="sub">מסמנים מילים בשדה, ואז לוחצים על B או A.</span></div>
       ${p.own ? `<div class="form" style="width:100%"><label class="f">קישור (לא חובה)<input class="field" dir="ltr" data-stf="url" data-k="${p.key}" value="${esc(p.url)}"></label><label class="f">להציג עד<input class="field" type="date" data-stf="until" data-k="${p.key}" value="${esc(p.until)}"></label></div>` : `<p class="sub">שורה שהאתר יוצר לבד (מבצע, גרסה או פונט חדש). אפשר לשנות את הניסוח, להסתיר ולשנות את הסדר.</p>`}
       <div class="filters" style="width:100%;justify-content:flex-end">${p.own ? btn("מחיקת השורה", `data-st="rowdel" data-k="${p.key}"`, "quiet") : ""}${btn("שמירת השורה", `data-pulse="-1" data-saved="1"`, "primary")}</div></div>`
       : row(`<span>${p.html}</span>${tag("", esc(p.kind))}`, `${p.hidden ? tag("","מוסתרת") : ""}<button class="iconbtn" title="למעלה" data-st="up" data-i="${i}" ${i ? "" : "disabled"}>↑</button><button class="iconbtn" title="למטה" data-st="down" data-i="${i}" ${i < rows.length - 1 ? "" : "disabled"}>↓</button>${btn(p.hidden ? "הצגה" : "הסתרה", `data-st="hide" data-k="${p.key}"`, "quiet")}${btn("עריכה", `data-pulse="${i}"`, "quiet")}`, p.hidden ? "dim" : "")).join("") || `<p class="empty">אין שורות בפס.</p>`}</section>
@@ -524,7 +524,7 @@ function render() {
   $("openTray").innerHTML = `<span class="lbl">ממתין לאישור</span> <b>▲ ${state.tray.length}</b>`;
   $("view").innerHTML = state.sub ? SUBVIEWS[state.sub]() : VIEWS[state.area]();
   if (LIVE.on) {
-    $("pbar").textContent = "נתונים אמיתיים בכל מסך מסומן. שליחה לאתר פעילה בעמוד המינויים ובפסי המבצעים, ורק אחרי חלון סיכום ואישור שלך. שאר המסכים לקריאה בלבד."; $("foot").innerHTML = "גרסה 0.6.0<br>כתיבה: עמוד המינויים ופסי המבצעים";
+    $("pbar").textContent = "נתונים אמיתיים בכל מסך מסומן. שליחה לאתר פעילה בעמוד המינויים ובפסי המבצעים, ורק אחרי חלון סיכום ואישור שלך. שאר המסכים לקריאה בלבד."; $("foot").innerHTML = "גרסה 0.6.1<br>כתיבה: עמוד המינויים ופסי המבצעים";
     const c = $("conn"); c.className = "tag " + (LIVE.ready ? "ok" : LIVE.loading ? "" : "warn");
     c.innerHTML = `<span aria-hidden="true">${LIVE.ready ? "●" : LIVE.loading ? "○" : "▲"}</span><span class="lbl">${LIVE.ready ? "האתר מחובר" : LIVE.loading ? "בודק חיבור…" : "האתר לא מחובר"}</span>`;
   }
@@ -586,7 +586,6 @@ function stripAct(el) { const L = strips(), S = L[state.strip || 0], a = el.data
   if (a === "up" || a === "down") { const o = keys(), i = +el.dataset.i, j = i + (a === "up" ? -1 : 1); [o[i], o[j]] = [o[j], o[i]]; S.order = o; }
   if (a === "rowadd") { S.extra.push({text: "", url: "", until: ""}); state.pulseOpen = keys().indexOf("x:" + (S.extra.length - 1)); }
   if (a === "rowdel") { const n = xn(el.dataset.k), fix = k => /^x:/.test(k) ? (xn(k) === n ? null : xn(k) > n ? "x:" + (xn(k) - 1) : k) : k; S.extra.splice(n, 1); S.order = S.order.map(fix).filter(Boolean); S.hide = S.hide.map(fix).filter(Boolean); state.pulseOpen = -1; }
-  if (a === "ins") { const k = el.dataset.k; if (el.dataset.own) S.extra[xn(k)].text = (S.extra[xn(k)].text + " " + el.dataset.v).trim(); else S.labels[k] = ((S.labels[k] || pulseModel(S).find(p => p.key === k).tpl) + " " + el.dataset.v).trim(); }
   saveStrips(); render(); }
 function stripField(t) { const S = strips()[state.strip || 0], f = t.dataset.stf, k = t.dataset.k; if (t.tagName === "TEXTAREA") t.value = t.value.replace(/\s*\n\s*/g, " ");
   if (f === "name" || f === "style") S[f] = t.value;
@@ -720,6 +719,17 @@ document.addEventListener("pointerdown", e => { if (!e.target.classList || !e.ta
   const move = ev => { const w = Math.max(320, Math.min(innerWidth * 0.9, ev.clientX)); document.documentElement.style.setProperty("--sidew", w + "px"); try { localStorage.setItem("fs-sidew", Math.round(w)); } catch { /* this session only */ } };
   const up = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", up); document.body.style.userSelect = ""; };
   document.body.style.userSelect = "none"; addEventListener("pointermove", move); addEventListener("pointerup", up); });
+
+// formatting on the selected words, as in the original program: **bold**, ^^purple^^. Done on mousedown, so the selection in the field is kept.
+let lastTA = null;
+document.addEventListener("focusin", e => { if (e.target.matches && e.target.matches("textarea[data-stf]")) lastTA = e.target; });
+document.addEventListener("mousedown", e => { const bt = e.target.closest && e.target.closest("[data-fmt]"); if (!bt) return; e.preventDefault();
+  const card = bt.closest(".rowcard"), ta = lastTA && card.contains(lastTA) ? lastTA : card.querySelector("textarea[data-stf]"); if (!ta) return;
+  const f = bt.dataset.fmt, v = ta.value, st = ta.selectionStart, en = ta.selectionEnd, sel = v.slice(st, en), clean = t => t.replace(/\*\*|\^\^/g, "");
+  if ((f === "b" || f === "a") && !sel.trim()) return toast("מסמנים קודם את המילים בשדה, ואז לוחצים.");
+  const m = f === "b" ? "**" : "^^", lead = sel.match(/^\s*/)[0], tail = sel.match(/\s*$/)[0];
+  ta.value = f === "ins" ? v.slice(0, st) + bt.dataset.v + v.slice(en) : f === "x" ? (sel ? v.slice(0, st) + clean(sel) + v.slice(en) : clean(v)) : v.slice(0, st) + lead + m + clean(sel.trim()) + m + tail + v.slice(en);
+  stripField(ta); });
 
 </script>
 
