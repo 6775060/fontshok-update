@@ -81,6 +81,9 @@ h3 svg,.ic{width:19px;height:19px;flex:none;color:var(--brand)}
 .mpanel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}.mpanel .tabs{margin:0}.form.one{grid-template-columns:1fr}
 .mtpl{all:unset;box-sizing:border-box;cursor:pointer;border:2px solid var(--border);border-radius:10px;padding:8px;display:grid;gap:6px;text-align:center;font-size:14px;width:130px}.mtpl.on{border-color:var(--brand)}.mtpl span{height:70px;border-radius:6px;background:#efecfb}.mtpl span.t1{background:#17171c}
 @media (max-width:1100px){.meditor{grid-template-columns:minmax(0,1fr)}.mcards{flex-direction:row}.mcard{width:76px}.mframe{width:min(100%,420px)}}
+.mk.real{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mkb{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:4/5;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--surface-2);display:grid}.mkb:hover{border-color:var(--brand)}.mkb:focus-visible{outline:2px solid var(--brand)}.mkb img,.mrt img{width:100%;height:100%;object-fit:cover;display:block}.noimg{font-style:normal;font-size:11px;color:var(--text-3);display:grid;place-items:center;padding:4px;text-align:center;word-break:break-all;direction:ltr}
+.mk.real .noimg{height:auto;border:0;background:none}.mk.real .miss{height:auto;aspect-ratio:4/5;border-radius:8px;border:1.5px dashed var(--border-strong)}.mrt{aspect-ratio:4/5;border-radius:6px;overflow:hidden;display:grid;background:var(--surface-2);border:1px solid var(--border)}
+.mrbig{width:min(100%,calc((100vh - 400px)*.8));min-width:260px;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center}.mrbig img{width:100%;height:100%;object-fit:contain;display:block}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .kpi{all:unset;box-sizing:border-box;position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card,12px);padding:16px 18px;display:grid;gap:4px;cursor:pointer;min-height:96px}
 .kpi:hover{border-color:var(--brand)}.kpi:focus-visible{outline:2px solid var(--brand);outline-offset:2px}.kpi[aria-pressed="true"]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
@@ -291,6 +294,7 @@ async function loadLive() {
 async function loadMore() {
   const one = async (name, ok, bad) => { try { const r = await window.studioData.read(name); if (r.error) bad(r.error); else ok(r); } catch (e) { bad(e.message || String(e)); } render(); };
   one("scanner/state", r => { LIVE.scan = r; LIVE.scanErr = ""; }, e => { LIVE.scan = null; LIVE.scanErr = e; });
+  loadMock();
   if (!LIVE.ready) return;
   one("pulse/get", r => { state.strips = null; LIVE.pulse = r; LIVE.pulseErr = r.ready ? "" : "הפס עוד לא מוכן לשליטה מהתוכנה."; }, e => { LIVE.pulse = null; LIVE.pulseErr = e; });
   one("plans/frompage", r => { LIVE.plans = r; LIVE.plansErr = ""; }, e => { LIVE.plans = null; LIVE.plansErr = e; });
@@ -433,6 +437,7 @@ const VIEWS = {
   },
   marketing() {
     const t = curTab("marketing", "אתרים"), h = head("שיווק", (LIVE.on ? demoTag() : "") + tag("", "○ Figma לא מחובר"), "מוקאפים וגלריה") + tabs("marketing", ["אתרים","קבוצות ואישור","גלריה"]);
+    if (t === "קבוצות ואישור" && LIVE.on) return h.replace(demoTag(), LIVE.mock ? tag("ok", "● קבוצות אמיתיות · עריכת טקסטים וקרדיט פעילה") : "").replace(tag("", "○ Figma לא מחובר"), "") + mrGroups();
     if (t === "קבוצות ואישור") return h + `<div class="filters">${btn("+ קבוצות חדשות", P, "primary")}${btn("סגירת חמש הקבוצות", P)}</div><div class="grid2">
       <section class="card"><div class="line"><h3>קבוצה 012</h3><span class="end">${tag("ok","● 4 פונטים שונים")}</span></div><div class="mk"><i></i><i></i><i></i><i></i></div><div class="foot">${btn("פתיחה בעורך החדש", `data-sub="mock-editor" data-area="marketing"`, "primary")}${btn("המסך הקודם", `data-sub="mock-card" data-area="marketing"`, "quiet")}${btn("אישור", P, "primary")}</div></section>
       <section class="card"><div class="line"><h3>קבוצה 013</h3><span class="end">${tag("warn","▲ חסר אתר אחד")}</span></div><div class="mk"><i></i><i></i><i></i><i class="miss"></i></div><div class="foot">${btn("אישור חד־פעמי: פונט חוזר", P)}${btn("השלמה", P)}</div></section></div>
@@ -530,6 +535,7 @@ const SUBVIEWS = {
     <div class="grid3">${["desk","web","extra"].map(card).join("")}</div>
     ${note("הטופס תמיד מתמלא במה שמוצג באתר עכשיו, כולל כל היתרונות, כך שמשנים רק את מה שרוצים. המחירים לא כאן: הם מגיעים מהמינויים.")}
     <div class="actionbar"><span class="sub">${can ? "השמירה שולחת לאתר רק אחרי חלון סיכום ואישור שלך. הגרסה הקודמת נשמרת, ואפשר לשחזר אותה מההיסטוריה." : LIVE.on ? "שמירה לאתר עוד לא זמינה כאן." : "בדפדפן זו הדגמה בלבד."}</span><span class="end">${btn("ביטול", `data-back="1"`)}${btn("סיכום ושמירה באתר", `data-act="plans-save"`, "primary")}</span></div>`; },
+  "mock-real": () => mrView(),
   "mock-editor": () => meView(),
   soon: () => crumb("store", "\"בקרוב\" בדף הבית") + head("\"בקרוב\" בדף הבית") + `<section class="panel">${row(`<b>נקסוס</b><span>המקום שבו קווים נפגשים</span>`, tag("ok","● מוצג") + btn("הסתרה", P, "quiet") + btn("עריכה", P, "quiet"))}${row(`<b>נקסוס</b><span>נקסוס פירושו צומת</span>`, tag("","מוסתר") + btn("הצגה", P, "quiet") + btn("עריכה", P, "quiet"), "dim")}</section>
     <section class="card"><h3>שורה חדשה</h3><div class="form">${sel("קובץ הפונט (מהתיקייה)", ["Talent_Fs-VF.woff2 · משתנה"])}${field("שם הפונט בעברית", "טאלנט")}${field("שם באנגלית (רשות)", "Talent", `dir="ltr"`)}${sel("משקל", ["משתנה 100 עד 900"])}${field("מיקום בין השורות (רשות)", "", `placeholder="בסוף"`)}<label class="f full">המשפט בשורה<textarea class="field area" placeholder="משפט קצר שמראה את הפונט במיטבו"></textarea></label></div>${check("להציג באתר מיד", true)}</section>${savebar()}`,
@@ -550,7 +556,7 @@ function render() {
   $("openTray").innerHTML = `<span class="lbl">ממתין לאישור</span> <b>▲ ${state.tray.length}</b>`;
   $("view").innerHTML = state.sub ? SUBVIEWS[state.sub]() : VIEWS[state.area]();
   if (LIVE.on) {
-    $("pbar").textContent = "נתונים אמיתיים בכל מסך מסומן. שליחה לאתר פעילה בעמוד המינויים ובפסי המבצעים, ורק אחרי חלון סיכום ואישור שלך. שאר המסכים לקריאה בלבד."; $("foot").innerHTML = "גרסה 0.7.0<br>כתיבה: עמוד המינויים ופסי המבצעים";
+    $("pbar").textContent = "נתונים אמיתיים בכל מסך מסומן. שליחה לאתר פעילה בעמוד המינויים ובפסי המבצעים, ורק אחרי חלון סיכום ואישור שלך. שאר המסכים לקריאה בלבד."; $("foot").innerHTML = "גרסה 0.8.0<br>כתיבה: עמוד המינויים, פסי המבצעים, טקסטים של כרטיס מוקאפ";
     const c = $("conn"); c.className = "tag " + (LIVE.ready ? "ok" : LIVE.loading ? "" : "warn");
     c.innerHTML = `<span aria-hidden="true">${LIVE.ready ? "●" : LIVE.loading ? "○" : "▲"}</span><span class="lbl">${LIVE.ready ? "האתר מחובר" : LIVE.loading ? "בודק חיבור…" : "האתר לא מחובר"}</span>`;
   }
@@ -751,6 +757,46 @@ document.addEventListener("input", e => { const t = e.target; if (state.sub !== 
   document.querySelectorAll(`.mstage [data-mev="${k}"], .mpanel [data-mef="${k}"]`).forEach(o => { if (o === t) return; if ("value" in o && !o.isContentEditable) o.value = v; else o.textContent = v; }); });
 document.addEventListener("change", e => { const t = e.target; if (state.sub === "mock-editor" && t.dataset && t.dataset.mef) { if (t.tagName === "SELECT" || t.type === "color") render(); else softRender(); } });
 document.addEventListener("focusout", e => { const t = e.target; if (state.sub === "mock-editor" && t.isContentEditable && t.dataset.mef) softRender(); });
+// ---- the real groups of the mockups: read from FontShok Studio's file; texts and credit of an open card can be saved
+async function loadMock() { const D = window.studioData; if (!D) return; try { const r = await D.read("mockups/state"); if (r.error) { LIVE.mock = null; LIVE.mockErr = r.error; } else { LIVE.mock = r; LIVE.mockErr = ""; } } catch (e) { LIVE.mock = null; LIVE.mockErr = e.message || String(e); } render(); }
+const MR_ST = {pending: ["info","◌ מחכה לבנייה"], built: ["info","◌ נבנה"], validated: ["info","◌ מוכן לאישור"], approved: ["ok","✓ מאושר"], rejected: ["warn","▲ האישור בוטל"], exported: ["","● סגור"], failed: ["bad","✗ הבנייה נכשלה"]};
+const mrTag = c => { const x = c.approved && c.status !== "exported" ? MR_ST.approved : MR_ST[c.status] || ["", c.status]; return tag(x[0], x[1]); };
+const MR_G = {draft: "טיוטה", review: "בבדיקה", approved: "כל הכרטיסים אושרו", exported: "סגורה"};
+const mrPad = n => String(n).padStart(3, "0");
+const mrThumb = c => c.preview ? `<img src="${c.preview}" alt="" loading="lazy">` : `<i class="noimg">${esc(c.domain)}</i>`;
+function mrGroups() { const M = LIVE.mock; if (!M) return note(esc(LIVE.mockErr || "קורא את הקבוצות מהמחשב…") + (LIVE.mockErr ? ` ${btn("ניסיון נוסף", `data-mr="reload"`, "quiet")}` : ""), LIVE.mockErr ? "warn" : "info");
+  const f = state.mrF || "open", list = M.groups.filter(g => f === "all" || (f === "open" ? g.status !== "exported" : g.status === "exported"));
+  return `<div class="filters">${[["open","פתוחות"],["closed","סגורות"],["all","הכול"]].map(([k, l]) => `<button class="btn ${f === k ? "primary" : ""}" data-mr="filter" data-v="${k}">${l}</button>`).join("")}<span class="sub">${list.length} קבוצות מוצגות · ${M.total} בסך הכול${M.closedHidden ? " · " + M.closedHidden + " סגורות ישנות לא נטענו" : ""}</span><span class="end">${btn("רענון", `data-mr="reload"`, "quiet")}</span></div>` +
+    (list.length ? `<div class="grid2">${list.map(g => `<section class="card"><div class="line"><h3>קבוצה ${mrPad(g.number)}</h3><span class="sub">${esc(g.cards.map(c => c.font).join(" · "))}</span><span class="end">${tag(g.status === "exported" ? "" : g.status === "approved" ? "ok" : "info", MR_G[g.status] || esc(g.status))}</span></div><div class="mk real">${[1, 2, 3, 4].map(sl => { const c = g.cards.find(x => x.slot === sl); return c ? `<button class="mkb" data-mr="open" data-g="${g.id}" data-c="${c.id}" title="${esc(c.domain)}">${mrThumb(c)}</button>` : `<i class="miss"></i>`; }).join("")}</div><div class="foot"><span class="sub">${g.cards.filter(c => c.approved).length} מתוך ${g.cards.length} מאושרים${g.cards.length < 4 ? " · חסר כרטיס" : ""}</span>${g.cards.length ? btn(g.status === "exported" ? "צפייה" : "פתיחה לעריכה", `data-mr="open" data-g="${g.id}" data-c="${g.cards[0].id}"`, g.status === "exported" ? "" : "primary") : ""}</div></section>`).join("")}</div>` : `<p class="empty">אין קבוצות להצגה.</p>`) +
+    note("כאן אפשר לערוך טקסטים וקרדיט של כרטיס פתוח. בנייה בפיגמה, מקטעים, אישור, החלפה וסגירה נעשים עדיין ב־FontShok Studio הרגילה.") + `<div class="filters">${btn("אב־טיפוס של העורך המלא (נתוני דוגמה)", `data-sub="mock-editor" data-area="marketing"`, "quiet")}</div>`; }
+const MR_F = [["projectName","שם הפרויקט"],["projectTitle","כותרת"],["siteType","סוג האתר"],["displayUrl","כתובת מוצגת"],["designer","קרדיט מעצב (ריק = ללא קרדיט)"],["developer","מפתח"]];
+function mrView() { const M = LIVE.mock, R = state.mr || {}, g = M && M.groups.find(x => x.id === R.g), c = g && (g.cards.find(x => x.id === R.c) || g.cards[0]);
+  if (!c) return crumb("marketing", "כרטיס") + note("הכרטיס לא נמצא. ייתכן שהוחלף בינתיים.", "warn") + `<div class="filters">${btn("חזרה לקבוצות", `data-back="1"`)}</div>`;
+  const closed = c.status === "exported", i = g.cards.indexOf(c), draft = (R.draft && R.draft[c.id]) || {}, val = k => k in draft ? draft[k] : c.content[k];
+  return crumb("marketing", "כרטיס אמיתי") + head("קבוצה " + mrPad(g.number) + " · כרטיס " + c.slot, tag("ok", "● נתונים אמיתיים") + mrTag(c), ltr(esc(c.domain))) + `<div class="meditor">
+    <div class="mcards">${g.cards.map(x => `<button class="mcard ${x === c ? "on" : ""}" data-mr="open" data-g="${g.id}" data-c="${x.id}" title="${esc(x.domain)}"><span class="mrt">${mrThumb(x)}</span><span>${x.slot} ${x.approved ? "✓" : "●"}</span></button>`).join("")}</div>
+    <div class="mstage"><div class="mrbig">${c.preview ? `<img src="${c.preview}" alt="המוקאפ כפי שנבנה לאחרונה">` : `<p class="empty">אין עדיין תמונה של הכרטיס. היא נוצרת אחרי בנייה בפיגמה.</p>`}</div><p class="sub mhint">זו התמונה מהבנייה האחרונה בפיגמה. שינוי טקסט ייראה בה אחרי בנייה מחדש ב־FontShok Studio הרגילה.</p></div>
+    <div class="mpanel"><h3>טקסטים וקרדיט</h3>${closed ? note("כרטיס סגור, לצפייה בלבד. כדי לערוך: \"פתיחה לעריכה\" ב־FontShok Studio הרגילה.", "warn") : ""}<div class="form one">${MR_F.map(([k, l]) => `<label class="f">${l}<input class="field" data-mrf="${k}" value="${esc(val(k))}" ${k === "displayUrl" ? `dir="ltr"` : ""} ${closed ? "disabled" : ""}></label>`).join("")}</div>
+      ${kv([["פונט", esc(c.font) + (c.content.fonts.length > 1 ? ` <span class="sub">ועוד: ${esc(c.content.fonts.slice(1).join(", "))}</span>` : "")],["תבנית", esc(c.template)],["מקטעים", c.sections ? c.sections + " (נבחרו ידנית)" : "בחירה אוטומטית"],["קובץ ייצוא", c.exported ? "קיים" : "אין עדיין"]])}
+      ${c.url ? `<div class="filters"><a class="btn quiet" href="${esc(c.url)}" target="_blank" rel="noopener" data-ext="1">פתיחת האתר ↗</a></div>` : ""}</div></div>
+  <div class="actionbar"><span class="filters">${btn("→ הקודם", `data-mr="open" data-g="${g.id}" data-c="${g.cards[(i + g.cards.length - 1) % g.cards.length].id}"`)}${btn("הבא ←", `data-mr="open" data-g="${g.id}" data-c="${g.cards[(i + 1) % g.cards.length].id}"`)}<span class="sub">${closed ? "" : "השמירה מבטלת את אישור הכרטיס ומסמנת אותו לבנייה מחדש, כמו בתוכנה הרגילה."}</span></span><span class="end">${closed ? "" : btn("ביטול השינויים", `data-mr="discard"`) + btn("סיכום ושמירה", `data-mr="save"`, "primary")}</span></div>`; }
+function mrCur() { const M = LIVE.mock, R = state.mr || {}, g = M && M.groups.find(x => x.id === R.g), c = g && (g.cards.find(x => x.id === R.c) || g.cards[0]); return c ? {g, c} : null; }
+function mrChanges(c) { const d = ((state.mr || {}).draft || {})[c.id] || {}; return MR_F.filter(([k]) => k in d && String(d[k]).trim() !== String(c.content[k]).trim()).map(([k, l]) => [k, l, c.content[k], String(d[k]).trim()]); }
+function mrAct(el) { const a = el.dataset.mr;
+  if (a === "reload") { LIVE.mock = null; LIVE.mockErr = ""; render(); return loadMock(); }
+  if (a === "filter") { state.mrF = el.dataset.v; return render(); }
+  if (a === "open") { state.mr = {...(state.mr || {}), g: +el.dataset.g, c: +el.dataset.c}; state.area = "marketing"; state.sub = "mock-real"; render(); $("scroll").scrollTop = 0; return; }
+  const cur = mrCur(); if (!cur) return; const {g, c} = cur;
+  if (a === "discard") { if (state.mr.draft) delete state.mr.draft[c.id]; render(); return toast("השינויים בוטלו. שום דבר לא נשמר."); }
+  if (a === "save") { const ch = mrChanges(c); if (!ch.length) return toast("לא שינית כלום. אין מה לשמור.");
+    state.mrPending = {id: c.id, patch: Object.fromEntries(ch.map(x => [x[0], x[3]])), what: "קבוצה " + mrPad(g.number) + " כרטיס " + c.slot + " (" + c.domain + "): " + ch.length + " שינויים"};
+    return openLayer(`<div class="dialog" dir="rtl" role="dialog" aria-label="שמירה"><h3>שמירה בכרטיס האמיתי</h3><p class="sub">${ltr(esc(c.domain))} · קבוצה ${mrPad(g.number)}. שום דבר לא ישתנה לפני שתאשר.</p>${tbl(["שדה","היום","אחרי"], ch.map(x => [esc(x[1]), esc(x[2]) || "(ריק)", `<b>${esc(x[3]) || "(ריק)"}</b>`]))}${c.approved ? note("הכרטיס מאושר. השמירה מבטלת את האישור, והוא יחכה לבנייה מחדש ולאישור חדש.", "warn") : note("הכרטיס יסומן לבנייה מחדש בפיגמה.")}${note("✓ לפני השמירה הראשונה של היום נשמר גיבוי מלא של קובץ המוקאפים. את הטקסטים הקודמים אפשר לשחזר מ: מערכת ← היסטוריה. האישור לא משוחזר.")}<div class="filters" style="justify-content:flex-end">${btn("ביטול", `data-close="1"`)}${btn("לשמור", `data-mr="go"`, "primary")}</div></div>`); }
+  if (a === "go") return mrGo(); }
+async function mrGo() { const p = state.mrPending; if (!p) return; state.mrPending = null; closeLayer(); toast("שומר…");
+  const r = await window.studioData.write("mock/content", {id: p.id, patch: p.patch}, true, {area: "שיווק", what: p.what, target: "קובץ המוקאפים במחשב", undo: null}); 
+  if (r.error) { await loadHist(); return openLayer(`<div class="dialog" dir="rtl" role="dialog" aria-label="שגיאה"><h3>השמירה לא הצליחה</h3>${note(esc(r.error), "warn")}<p class="sub">שום דבר לא השתנה בכרטיס.</p><div class="filters" style="justify-content:flex-end">${btn("סגירה", `data-close="1"`)}</div></div>`); }
+  if (state.mr.draft) delete state.mr.draft[p.id]; await loadHist(); await loadMock(); toast("נשמר. ב־FontShok Studio הרגילה: רענון (F5), ואז בנייה מחדש."); }
+document.addEventListener("input", e => { const t = e.target; if (state.sub !== "mock-real" || !t.dataset || !t.dataset.mrf) return; const cur = mrCur(); if (!cur) return; state.mr.draft = state.mr.draft || {}; (state.mr.draft[cur.c.id] = state.mr.draft[cur.c.id] || {})[t.dataset.mrf] = t.value; });
 function trayPanel() {
   openLayer(side("ממתין לאישור", `<h3>ממתין לאישור (${state.tray.length})</h3>`, state.tray.length ? state.tray.map(t => `<section class="card"><div class="line"><h3>${esc(t.title)}</h3><span class="end">${tag("warn","▲ ממתין לאישור")}</span></div>${kv([["יעד", `${t.target} · ${t.count}`],["סיכום", esc(t.summary)],["אפשר לשחזר", t.undo ? "כן" : "לא"]])}<div class="foot">${btn("ביטול הטיוטה", `data-drop="${t.id}"`, "quiet")}${btn("לסיכום ושליחה", `data-send="${t.id}"`, "primary")}</div></section>`).join("") + `<p class="sub">שולחים קבוצת שינויים אחת בכל פעם. אין שליחה של הכול יחד.</p>` : `<p class="empty">אין שינויים שמחכים לאישור.</p>`)); }
 function confirmSend(id) { const t = state.tray.find(x => x.id === id);
@@ -774,6 +820,7 @@ document.addEventListener("click", e => {
   const rn = e.target.closest("[data-rownav]"); if (rn) { const n = rowEl && (rn.dataset.rownav === "1" ? rowEl.nextElementSibling : rowEl.previousElementSibling); return n ? rowPanel(n) : undefined; }
   const stb = e.target.closest("[data-st]"); if (stb) return stripAct(stb);
   const meb = e.target.closest("[data-me]"); if (meb) return meAct(meb);
+  const mrb = e.target.closest("[data-mr]"); if (mrb) return mrAct(mrb);
   const el = e.target.closest("[data-row],[data-site],[data-scust],[data-go],[data-tab],[data-ptab],[data-font],[data-cust],[data-act],[data-step],[data-close],[data-send],[data-confirm],[data-drop],[data-sub],[data-back],[data-pulse]"); if (!el) return;
   if (el.dataset.close) { if (el.classList.contains("overlay") && e.target !== el) return; return closeLayer(); }
   if (el.dataset.row) return e.target.closest("a,input,select,textarea,label") ? undefined : rowPanel(el);

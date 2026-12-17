@@ -1,8 +1,8 @@
 {
-  "version": "0.7.0",
-  "engine": 3,
-  "sha256": "dfd88cf1aa0ca48d9c53966fb4d922b93af8eddf06de979d962f69e04d9895a7",
-  "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/index-0.7.0.html",
-  "notes": "אב-טיפוס של עורך המוקאפים החדש (נתוני דוגמה): שיווק ← קבוצות ואישור ← \"פתיחה בעורך החדש\". תיקון: לחיצה אחרי הקלדה כבר לא הולכת לאיבוד.",
-  "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.6.0.exe"
+  "version": "0.8.0",
+  "engine": 4,
+  "sha256": "f927a188d61ce4a4c9a00a0d69b6eeec22c8b07de21a0c0612f2b661be075d1f",
+  "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/index-0.8.0.html",
+  "notes": "מוקאפים: הקבוצות האמיתיות שלך, עם עריכה ושמירה של טקסטים וקרדיט בכרטיס פתוח. הגרסה דורשת קובץ תוכנה חדש.",
+  "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.8.0.exe"
 }
