@@ -1,8 +1,8 @@
 {
-  "version": "0.6.1",
+  "version": "0.6.2",
   "engine": 3,
-  "sha256": "1396eac6d2e7a142f2b4d4397d680c1279ea5aafb5f975597f882624f707fcf5",
-  "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/index-0.6.1.html",
-  "notes": "פסי מבצעים: מסמנים מילים בשורה ולוחצים B למודגש או A לסגול, כמו בתוכנה הרגילה. Tx מנקה עיצוב.",
+  "sha256": "acb7f6fb4c070b012ef8bbb824f238e4924d4f0ce0e86697f0bf0244dc1ac946",
+  "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/index-0.6.2.html",
+  "notes": "סריקות: הכרטיסים למעלה לחיצים ומסננים את הרשימה, עם הסמלים של התוכנה הרגילה. נוסף כרטיס \"קיבלו פנייה\".",
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.6.0.exe"
 }
