@@ -1,14 +1,14 @@
 {
  "engine": 1,
- "version": "0.18.24",
- "notes": "מוקאפים: דלת מקומית לתוכנה החדשה (עריכת חיתוך). אריזת רישיון אפליקציה (OTF ו-TTF, קובץ רישום).",
+ "version": "0.18.25",
+ "notes": "מוקאפים: תיקון קטן בדלת (רשימת אפשרויות להחלפת אתר).",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.24",
-   "url": "payload/app-0.18.24.asar.gz",
-   "sha256": "fdb74c66604b94fba50e2e00f003b9ab8c5e728f55831d32f3e60f7bdabdc727",
-   "size": 370135,
+   "version": "0.18.25",
+   "url": "payload/app-0.18.25.asar.gz",
+   "sha256": "fa2af02b91e9e78f73060b5e41a043a00090e30795588153f232fc4408cc41ca",
+   "size": 370262,
    "gz": true
   },
   {
