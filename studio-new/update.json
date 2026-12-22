@@ -1,8 +1,8 @@
 {
-  "version": "0.9.0",
-  "engine": 5,
-  "sha256": "af7f2d5f85f0414292f9a825601c6a9f5f916c75eab60a9ac0182ce2333dfa87",
-  "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/index-0.9.0.html",
-  "notes": "לקוחות: מינוי, מכסת אתרים, דומיינים, רישיונות ורכישות לכל לקוח, עם סינון וחיפוש. הגרסה דורשת קובץ תוכנה חדש.",
-  "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.9.0.exe"
+  "version": "0.19.0",
+  "engine": 14,
+  "sha256": "3506e9b168714777ca33e3c77d17b8601f9c8b6038c7508a1dc1af2437f72555",
+  "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/index-0.19.0.html",
+  "notes": "עורך החיתוך עוצב מחדש: עד 4 אזורים, מבנים מוכנים בתמונה, עבודה ישר על המסך של המוקאפ, ותצוגה של היום ואחרי לפני השמירה.",
+  "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.19.0.exe"
 }
