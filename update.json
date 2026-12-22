@@ -1,14 +1,14 @@
 {
  "engine": 1,
- "version": "0.18.23",
- "notes": "מחירים: מינוי אקדמיק (מוצר 14168) עם מבצע ותאריך סיום",
+ "version": "0.18.24",
+ "notes": "מוקאפים: דלת מקומית לתוכנה החדשה (עריכת חיתוך). אריזת רישיון אפליקציה (OTF ו-TTF, קובץ רישום).",
  "files": [
   {
    "name": "app.asar",
-   "version": "0.18.23",
-   "url": "payload/app-0.18.23.asar.gz",
-   "sha256": "ed4d1b0ac6e0dd38e0d575ea3417ee27de05d640a422f61b40ac3b7d72cb2677",
-   "size": 368994,
+   "version": "0.18.24",
+   "url": "payload/app-0.18.24.asar.gz",
+   "sha256": "fdb74c66604b94fba50e2e00f003b9ab8c5e728f55831d32f3e60f7bdabdc727",
+   "size": 370135,
    "gz": true
   },
   {
@@ -21,10 +21,10 @@
   },
   {
    "name": "FontShokTool.exe",
-   "version": "0.18.23",
-   "url": "payload/FontShokTool-0.18.23.exe.gz",
-   "sha256": "e3a4a9be2c65d9f070b651a15eb5766501e59fc03cada4fadea7cd518c8830e9",
-   "size": 3667051,
+   "version": "0.18.24",
+   "url": "payload/FontShokTool-0.18.24.exe.gz",
+   "sha256": "98f72a0e19e7033730d5148f4c6bf806ee848568298e7710cf39209fdb9b82cc",
+   "size": 3685543,
    "gz": true
   }
  ]
