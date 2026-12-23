@@ -1,8 +1,8 @@
 {
-  "version": "0.20.0",
-  "engine": 15,
-  "sha256": "b0a48389983ede8768b034f7e1908fc88eba89ef4fc76eca3999692f9f3cd201",
-  "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/index-0.20.0.html",
-  "notes": "קביעת תאריך סיום למבצע המינויים בלי לשנות מחירים, ואזהרה כשאין תאריך. כולל את עורך החיתוך החדש. צריך להוריד קובץ תוכנה חדש פעם אחת.",
-  "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.20.0.exe"
+  "version": "0.21.0",
+  "engine": 16,
+  "sha256": "d552e1b8cdba3af6023fba28bee79d8823ac1449109e0868bd1af45294da1bcd",
+  "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/index-0.21.0.html",
+  "notes": "מסך המוקאפים נבנה מחדש: צעד אחד בכל רגע, \"אישור והבא\", ועדכון חי מפיגמה. צריך להוריד קובץ תוכנה חדש פעם אחת.",
+  "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.21.0.exe"
 }
