@@ -1,8 +1,8 @@
 {
-  "version": "0.21.0",
-  "engine": 16,
-  "sha256": "d552e1b8cdba3af6023fba28bee79d8823ac1449109e0868bd1af45294da1bcd",
-  "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/index-0.21.0.html",
-  "notes": "מסך המוקאפים נבנה מחדש: צעד אחד בכל רגע, \"אישור והבא\", ועדכון חי מפיגמה. צריך להוריד קובץ תוכנה חדש פעם אחת.",
-  "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.21.0.exe"
+  "version": "0.22.0",
+  "engine": 17,
+  "sha256": "f58dbf8579cef0dd86ef98e669555e28be960ad66aa462e4bc62565d4073d549",
+  "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/index-0.22.0.html",
+  "notes": "תוסף לדפדפן לשיוך אתרים ללקוח, והסורק נמצא עכשיו בתוך התוכנה. צריך להוריד קובץ תוכנה חדש פעם אחת.",
+  "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.22.0.exe"
 }

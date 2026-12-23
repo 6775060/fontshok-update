@@ -479,7 +479,7 @@ const VIEWS = {
       ${note("\"שחזור\" מופיע רק בפעולות שאפשר באמת לשחזר.")}`;
     if (t === "עדכונים") return h + `<section class="card"><h3>התוכנה מעודכנת</h3>${kv([["גרסה נוכחית", ltr("0.18.23")],["נבדק לאחרונה","היום, 12:41"]])}<div class="foot">${btn("בדיקה עכשיו", P)}</div></section>
       <section class="card"><h3>עדכון התוכנה החדשה</h3><p class="sub" id="updver">${window.studioData && window.studioData.version ? "בודק גרסה…" : "בדפדפן אין עדכון. בתוכנה עצמה מופיע כאן כפתור העדכון."}</p><div class="filters">${btn("בדיקת עדכון", `data-act="upd"`, "primary")}</div><p class="sub">העדכון מחליף רק את המסכים של התוכנה החדשה. הוא לא נוגע ב־FontShok Studio הרגילה ולא באתר.</p></section><h3>גרסאות אחרונות</h3>${tbl(["גרסה","מה חדש"], [[ltr("0.18.23"),"מינוי אקדמיק במסך המחירים"],[ltr("0.18.22"),"תאריך סיום למבצע במינויים"],[ltr("0.18.21"),"טעינת הטקסטים הקיימים מעמוד המינויים"]])}`;
-    if (t === "הגדרות") return h + `<div class="grid2">
+    if (t === "הגדרות") return h + (LIVE.on && window.studioData.extension ? `<section class="card"><h3>${svg("link")}תוסף לדפדפן</h3><p class="sub">כפתור בכרום או באדג׳ שמשייך את האתר הפתוח, או את כל הלשוניות, ללקוח.</p><div class="foot">${btn("יצירת התוסף", `data-act="ext"`, "primary")}</div></section>` : "") + `<div class="grid2">
       <section class="card"><h3>${svg("link")}חשבונות וחיבורים</h3>${[["האתר","ok","● מוגדר"],["מפתח הגלריה","ok","● מוגדר"],["חשבון המייל","ok","● מוגדר"],["משיכת לקוחות מהאתר","ok","● מוגדר"],["Figma","","○ לא מחובר"]].map(x => `<div class="line"><span>${x[0]}</span>${tag(x[1], x[2])}<span class="end">${btn("עריכה", P, "quiet")}</span></div>`).join("")}<p class="sub">סיסמאות ומפתחות מוקלדים כאן בלבד, ולא מוצגים אחרי השמירה.</p></section>
       <section class="card"><h3>כללי</h3><div class="form">${field("תיקיית הפונטים", "D:\\Fonts", `dir="ltr"`)}${field("תיקיית הייצוא", "D:\\Mockups", `dir="ltr"`)}</div>${sel("יעד", ["האתר החי","אתר הבדיקה"])}</section>
       <section class="card"><h3>מוקאפים</h3><div class="form">${sel("גודל הייצוא", ["1080×1350","2160×2700"])}${sel("דפדפן לצילום", ["Edge המותקן","Chromium מובנה"])}${field("סריקות במקביל", "3")}${field("גובה עמוד מרבי", "12000")}</div></section>
@@ -704,6 +704,9 @@ function plansSave() { const els = [...document.querySelectorAll("[data-pl]")], 
   const d = plansCollect(); if (["desk","web","extra"].filter(k => d.plans[k] && d.plans[k].is_pick).length > 1) return toast("רק תוכנית אחת יכולה להיות מומלצת.");
   const can = LIVE.on && LIVE.plansSaved && window.studioData.write; state.plansPending = {d, n: ch.length};
   openLayer(`<div class="dialog" dir="rtl" role="dialog" aria-label="שליחה לאתר"><h3>שמירה בעמוד המינויים</h3><p class="sub">${ch.length} שינויים יישלחו לעמוד המינויים החי. שום דבר לא ישתנה לפני שתאשר.</p>${tbl(["שדה","היום","אחרי"], ch.map(x => [esc(x[0]), esc(x[1]), `<b>${esc(x[2])}</b>`]))}${note(can ? "✓ ההגדרות הקודמות נשמרות, ואפשר לשחזר אותן מ: מערכת ← היסטוריה." : "בדפדפן זו הדגמה בלבד. שום דבר לא נשלח.", can ? "" : "warn")}<div class="filters" style="justify-content:flex-end">${btn("ביטול", `data-close="1"`)}${can ? btn("לשלוח לאתר", `data-act="plans-go"`, "primary") : ""}</div></div>`); }
+// ---- the browser button
+async function extMake() { toast("יוצר את התוסף… בפעם הראשונה זה יכול לקחת עד דקה."); const r = await window.studioData.extension(); if (r.error) return dlg("התוסף לא נוצר", note(esc(r.error), "warn"), noBtn("סגירה"));
+  dlg("התוסף מוכן. נשאר להתקין אותו", `<p class="sub">התיקייה נפתחה: ${ltr(esc(r.folder))}. לא למחוק ולא להעביר אותה.</p><ol class="steps"><li>בדפדפן, כותבים בשורת הכתובת <b dir="ltr">chrome://extensions</b> (באדג׳: <b dir="ltr">edge://extensions</b>).</li><li>מדליקים את המתג "מצב מפתח" (Developer mode).</li><li>לוחצים "טעינת פריט unpacked" (Load unpacked) ובוחרים את התיקייה שנפתחה.</li><li>לוחצים על סמל הפאזל ליד שורת הכתובת, ואז על הנעץ ליד "פונטשוק".</li></ol>${note("מעכשיו: פותחים אתר, לוחצים על הסמל (או Alt+Shift+F), מקלידים שם לקוח ולוחצים Enter. התוכנה החדשה צריכה להיות פתוחה.", "info")}`, noBtn("סגירה")); }
 // ---- the day the sale of the subscriptions ends: a date alone, no price is touched
 const dHe = d => d ? d.split("-").reverse().join(".") : "אין תאריך";
 function subEndCard() { if (!LIVE.on) return ""; const L = SUBS.flatMap(s => [s.msale ? [s.k + " חודשי", s.to] : null, s.ysale ? [s.k + " שנתי", s.yto] : null].filter(Boolean)); if (!L.length) return note("אין עכשיו מבצע במינויים.", "info"); const no = L.filter(x => !x[1]), days = [...new Set(L.map(x => x[1]))];
@@ -1465,6 +1468,7 @@ document.addEventListener("click", e => {
   if (a === "price-prep") return pricePrep(pqScope(false), pqAction());
   if (a === "price-go") return priceGo();
   if (a === "subend") return subEndOpen();
+  if (a === "ext") return extMake();
   if (a === "subend-prep") return subEndPrep();
   if (a === "price-end") return priceEnd(el.dataset.pid);
   if (a === "price-undo") return priceUndo(el.dataset.name);
