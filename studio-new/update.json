@@ -1,8 +1,8 @@
 {
-  "version": "0.19.0",
-  "engine": 14,
-  "sha256": "3506e9b168714777ca33e3c77d17b8601f9c8b6038c7508a1dc1af2437f72555",
-  "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/index-0.19.0.html",
-  "notes": "עורך החיתוך עוצב מחדש: עד 4 אזורים, מבנים מוכנים בתמונה, עבודה ישר על המסך של המוקאפ, ותצוגה של היום ואחרי לפני השמירה.",
-  "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.19.0.exe"
+  "version": "0.20.0",
+  "engine": 15,
+  "sha256": "b0a48389983ede8768b034f7e1908fc88eba89ef4fc76eca3999692f9f3cd201",
+  "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/index-0.20.0.html",
+  "notes": "קביעת תאריך סיום למבצע המינויים בלי לשנות מחירים, ואזהרה כשאין תאריך. כולל את עורך החיתוך החדש. צריך להוריד קובץ תוכנה חדש פעם אחת.",
+  "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.20.0.exe"
 }

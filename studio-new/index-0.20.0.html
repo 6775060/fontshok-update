@@ -295,7 +295,7 @@ async function loadLive() {
     const byP = new Map();
     LIVE.rows.forEach(r => { const f = byP.get(r.productId) || {id: "p" + r.productId, pid: r.productId, he: r.product, en: "", state: "באתר", product: true, w: new Set(), sale: "", upd: ""}; if (r.weight && r.weight !== "Family") f.w.add(r.weight); if (r.sale > 0 && r.sale < r.regular) f.sale = "מבצע פעיל"; byP.set(r.productId, f); });
     FONTS = [...byP.values()].map(f => ({...f, weights: f.w.size})).sort((a, b) => a.he.localeCompare(b.he, "he"));
-    SUBS = (d.subs || []).filter(x => !x.problem).map(x => ({key: x.key, k: x.label, m: [x.monthly.regular, x.monthly.sale || x.monthly.regular], y: [x.yearly.regular, x.yearly.sale || x.yearly.regular], msale: x.monthly.sale > 0, ysale: x.yearly.sale > 0, to: x.monthly.saleTo || ""}));
+    SUBS = (d.subs || []).filter(x => !x.problem).map(x => ({key: x.key, k: x.label, m: [x.monthly.regular, x.monthly.sale || x.monthly.regular], y: [x.yearly.regular, x.yearly.sale || x.yearly.regular], msale: x.monthly.sale > 0, ysale: x.yearly.sale > 0, to: x.monthly.saleTo || "", yto: x.yearly.saleTo || ""}));
     const a = await window.studioData.read("academic/load");
     LIVE.acad = a && a.product ? a.product : null;
     LIVE.ready = true;
@@ -389,7 +389,7 @@ const VIEWS = {
     if (LIVE.on && !LIVE.ready && t !== "תוכן האתר") return h + liveNote();
     const was = (a, b) => a > b ? ` <span class="was">${nis(a)}</span>` : "";
     const ac = LIVE.on ? LIVE.acad : {regular: 150, sale: 93};
-    if (t === "מינויים") return h + `<div class="grid4">${SUBS.map(s => `<section class="card"><div class="line" style="align-items:center"><h3>${s.k}</h3><span class="end">${planLogo(s.key, s.k)}</span></div><div class="plan"><span><span class="big">${nis(s.m[1])}</span> <span class="sub">לחודש</span>${was(s.m[0], s.m[1])}</span><span><b>${nis(s.y[1])}</b> <span class="sub">לשנה</span>${was(s.y[0], s.y[1])}</span>${s.to ? `<span class="sub">מבצע עד ${s.to.split("-").reverse().join(".")}</span>` : ""}</div><div class="foot">${btn("עריכה", `data-sub="sub-edit" data-area="store"${s.key ? ` data-subkey="${esc(s.key)}"` : ""}`)}</div></section>`).join("")}
+    if (t === "מינויים") return h + subEndCard() + `<div class="grid4">${SUBS.map(s => `<section class="card"><div class="line" style="align-items:center"><h3>${s.k}</h3><span class="end">${planLogo(s.key, s.k)}</span></div><div class="plan"><span><span class="big">${nis(s.m[1])}</span> <span class="sub">לחודש</span>${was(s.m[0], s.m[1])}</span><span><b>${nis(s.y[1])}</b> <span class="sub">לשנה</span>${was(s.y[0], s.y[1])}</span>${s.to ? `<span class="sub">מבצע עד ${s.to.split("-").reverse().join(".")}</span>` : ""}</div><div class="foot">${btn("עריכה", `data-sub="sub-edit" data-area="store"${s.key ? ` data-subkey="${esc(s.key)}"` : ""}`)}</div></section>`).join("")}
       ${ac ? `<section class="card"><div class="line" style="align-items:center"><h3>אקדמיק</h3><span class="end">${planLogo("academic")}</span></div><div class="plan"><span><span class="big">${nis(ac.sale > 0 ? ac.sale : ac.regular)}</span> <span class="sub">לחודש</span>${ac.sale > 0 ? was(ac.regular, ac.sale) : ""}</span>${LIVE.on ? "" : `<span>${tag("warn","▲ שינוי ממתין לאישור")}</span>`}</div><div class="foot">${btn("עריכה", `data-sub="acad-edit" data-area="store"`)}</div></section>` : ""}</div>
       ${note("השנתי מחושב כ־11 חודשים מהמחיר החודשי, מעוגל כלפי מעלה לעשר. מחיר חדש חל רק על מי שמצטרף מעכשיו.")}`;
     if (t === "תוכן האתר") return h + `<div class="grid3">
@@ -698,6 +698,16 @@ function plansSave() { const els = [...document.querySelectorAll("[data-pl]")], 
   const d = plansCollect(); if (["desk","web","extra"].filter(k => d.plans[k] && d.plans[k].is_pick).length > 1) return toast("רק תוכנית אחת יכולה להיות מומלצת.");
   const can = LIVE.on && LIVE.plansSaved && window.studioData.write; state.plansPending = {d, n: ch.length};
   openLayer(`<div class="dialog" dir="rtl" role="dialog" aria-label="שליחה לאתר"><h3>שמירה בעמוד המינויים</h3><p class="sub">${ch.length} שינויים יישלחו לעמוד המינויים החי. שום דבר לא ישתנה לפני שתאשר.</p>${tbl(["שדה","היום","אחרי"], ch.map(x => [esc(x[0]), esc(x[1]), `<b>${esc(x[2])}</b>`]))}${note(can ? "✓ ההגדרות הקודמות נשמרות, ואפשר לשחזר אותן מ: מערכת ← היסטוריה." : "בדפדפן זו הדגמה בלבד. שום דבר לא נשלח.", can ? "" : "warn")}<div class="filters" style="justify-content:flex-end">${btn("ביטול", `data-close="1"`)}${can ? btn("לשלוח לאתר", `data-act="plans-go"`, "primary") : ""}</div></div>`); }
+// ---- the day the sale of the subscriptions ends: a date alone, no price is touched
+const dHe = d => d ? d.split("-").reverse().join(".") : "אין תאריך";
+function subEndCard() { if (!LIVE.on) return ""; const L = SUBS.flatMap(s => [s.msale ? [s.k + " חודשי", s.to] : null, s.ysale ? [s.k + " שנתי", s.yto] : null].filter(Boolean)); if (!L.length) return note("אין עכשיו מבצע במינויים.", "info"); const no = L.filter(x => !x[1]), days = [...new Set(L.map(x => x[1]))];
+  const b = `<div class="filters">${btn(no.length ? "קביעת תאריך סיום" : "שינוי התאריך", `data-act="subend"`, no.length ? "primary" : "quiet")}</div>`;
+  if (no.length) return note(`<b>למבצע אין תאריך סיום ב־${no.length} מתוך ${L.length} מינויים.</b> הוא לא ייגמר לבד: ${no.map(x => esc(x[0])).join(", ")}.`, "warn") + b;
+  return note(days.length === 1 ? `המבצע נגמר לבד בסוף ${dHe(days[0])}, ואז חוזרים המחירים המלאים.` : "<b>למינויים יש תאריכי סיום שונים:</b> " + L.map(x => esc(x[0]) + " " + dHe(x[1])).join(", "), days.length === 1 ? "info" : "warn") + b; }
+function subEndOpen() { const cur = SUBS.map(s => s.to || s.yto).find(Boolean) || new Date().getFullYear() + "-12-31"; dlg("סיום מבצע המינויים", `<p class="sub">עד סוף איזה יום המבצע נמשך? המחירים עצמם לא משתנים.</p><label class="f">היום האחרון של המבצע<input class="field" type="date" id="subend" value="${cur}"></label>`, noBtn() + btn("המשך לסיכום", `data-act="subend-prep"`, "primary")); }
+async function subEndPrep() { const to = $("subend").value; if (!to) return toast("בוחרים תאריך."); toast("קורא את התאריכים מהאתר…"); const r = await window.studioData.read("prices/sub/end/preview", {to}); if (r.error || r.stop) return dlg("הפעולה לא נשלחה", note(esc(r.error || r.stop), "warn"), noBtn("סגירה"));
+  if (!r.changed) return dlg("אין מה לשנות", `<p class="sub">כל המבצעים כבר נגמרים בסוף ${dHe(to)}.</p>`, noBtn("סגירה")); state.pricePending = {apply: "prices/sub/end/apply", body: {to}, what: "סיום מבצע המינויים: " + dHe(to), n: r.changed};
+  dlg("סיום מבצע המינויים", `<p class="sub">ישתנה רק התאריך ב־${r.changed} מינויים באתר החי. שום מחיר לא ישתנה.</p>${tbl(["מינוי","מחיר מבצע","סיום היום","סיום אחרי"], r.rows.map(x => [esc(x.label), x.sale > 0 ? nis(x.sale) : "אין מבצע", dHe(x.saleTo), x.changed ? `<b>${dHe(x.newSaleTo)}</b>` : "בלי שינוי"]))}${(r.warnings || []).map(w => note(esc(w), "warn")).join("")}${note("✓ התאריכים הקודמים נשמרים לפני השליחה, ואפשר לשחזר אותם ב: חנות ← שחזור.")}`, noBtn() + btn("לשלוח לאתר", `data-act="price-go"`, "primary")); }
 // ---- subscriptions and the academic plan: the same road as the font prices (real preview, summary dialog, write, job)
 function subInit(key) { const s = SUBS.find(x => x.key === key); if (!s) return; state.sq = {key, label: s.k, monthly: s.m[0], percent: "", yearMonths: 11, round: "", asSale: !!s.msale || false, saleTo: s.to || ""}; }
 function acadInit() { const a = LIVE.acad || {}; state.aq = {regular: a.regular || "", sale: a.sale > 0 ? a.sale : "", percent: "", noSale: false, saleTo: a.saleTo || ""}; }
@@ -709,7 +719,7 @@ function subReal() { const q = state.sq, nm = (k, v) => `data-sq="${k}" value="$
     <label class="f">שנתי<select class="field" data-sq="yearMonths">${pqOpt([["11","11 חודשים, עם מחיר מחוק"],["12","12 חודשים, בלי מחיר מחוק"]], String(q.yearMonths))}</select></label>
     <label class="f">מבצע עד<input class="field" type="date" ${nm("saleTo", q.saleTo)}></label></div>
     <label class="check"><input type="checkbox" data-sq="asSale" ${q.asSale ? "checked" : ""}> הנחה כמבצע: המחיר הרגיל נשאר מחוק (רק עם אחוז הנחה)</label></section>
-    ${note("המחיר החדש חל רק על מי שמצטרף מעכשיו. מנוי פעיל נשאר במחיר שלו.")}<div class="actionbar"><span class="sub">הכפתור מחשב לפני ואחרי. שום דבר לא נשלח לפני אישור.</span>${btn("בדיקה ושליחה לאתר", `data-act="sub-prep"`, "primary")}</div>`; }
+    ${(SUBS.find(x => x.key === q.key) || {}).msale ? note("יש עכשיו מבצע פעיל. שינוי של המחיר החודשי בלי אחוז הנחה מסיים אותו מיד. כדי לשנות רק את תאריך הסיום: חנות ← מינויים.", "warn") : ""}${note("המחיר החדש חל רק על מי שמצטרף מעכשיו. מנוי פעיל נשאר במחיר שלו.")}<div class="actionbar"><span class="sub">הכפתור מחשב לפני ואחרי. שום דבר לא נשלח לפני אישור.</span>${btn("בדיקה ושליחה לאתר", `data-act="sub-prep"`, "primary")}</div>`; }
 function acadReal() { const q = state.aq, nm = (k, v) => `data-aq="${k}" value="${esc(v)}"`; return crumb("store", "מינוי אקדמיק") + head("מינוי אקדמיק", tag("ok", "● נתונים אמיתיים · שליחה לאתר באישור")) + `<section class="card"><div class="form">
     <label class="f">מחיר רגיל<input class="field" ${nm("regular", q.regular)} inputmode="decimal"></label>
     <label class="f">מחיר מבצע<input class="field" ${nm("sale", q.sale)} inputmode="decimal"></label>
@@ -1403,6 +1413,8 @@ document.addEventListener("click", e => {
   if (a === "acad-prep") { const q = state.aq; return planPrep("academic/preview", {regular: +q.regular || 0, sale: +q.sale || 0, percent: +q.percent || 0, noSale: !!q.noSale, saleTo: q.saleTo}, "academic/apply", "מינוי אקדמיק"); }
   if (a === "price-prep") return pricePrep(pqScope(false), pqAction());
   if (a === "price-go") return priceGo();
+  if (a === "subend") return subEndOpen();
+  if (a === "subend-prep") return subEndPrep();
   if (a === "price-end") return priceEnd(el.dataset.pid);
   if (a === "price-undo") return priceUndo(el.dataset.name);
   if (a === "price-undo-go") { const n = state.undoName; state.undoName = ""; return n && jobWrite("prices/undo", {name: n}, {area: "חנות", what: "שחזור מחירים", target: "האתר"}, "המחירים שוחזרו. קורא מחדש…"); }
