@@ -1,10 +1,10 @@
 {
-  "version": "0.33.1",
-  "notes": "תיקון: כשאין ארבעה פונטים שונים התוכנה מסבירה, ואפשר לפתוח קבוצות עם פונט חוזר.",
+  "version": "0.34.0",
+  "notes": "בלוג ועמודים, גלריה חדשה עם ארכיון ובחירה של כמה אתרים, סנכרון, זיהוי של אותו לקוח בשמות שונים, והקלטת שם במיקרופון בכפתור של הדפדפן.",
   "app": {
     "shell": 1,
-    "sha256": "cb6be0d2352b8356a2b015b875ce78600b6a333578e8f4679e8a1b66cbae694d",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.33.1.json.gz"
+    "sha256": "3d02b8f346f1cf27c7f0e388867a34073ad511f5344185eab854415677540bb4",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.34.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
