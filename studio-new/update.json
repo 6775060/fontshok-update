@@ -1,10 +1,10 @@
 {
-  "version": "0.33.0",
-  "notes": "כרטיס על שם מי הרישיון, עם הבא. דומיינים 50 בכל פעם. גרירה וגיוון צבעים במוקאפים. גלריה. התקנה ברורה של הכפתור בכרום.",
+  "version": "0.33.1",
+  "notes": "תיקון: כשאין ארבעה פונטים שונים התוכנה מסבירה, ואפשר לפתוח קבוצות עם פונט חוזר.",
   "app": {
     "shell": 1,
-    "sha256": "668434c2e2fda84c902d96ab0b0d11d2fa1d5e61a7e368e682fec0ce8828b9d4",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.33.0.json.gz"
+    "sha256": "cb6be0d2352b8356a2b015b875ce78600b6a333578e8f4679e8a1b66cbae694d",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.33.1.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
