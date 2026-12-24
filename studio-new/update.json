@@ -1,10 +1,10 @@
 {
-  "version": "0.28.0",
-  "notes": "הוראות קבע: מי מחויב, כמה ומתי, ועצירה. מעקב אחרי הזמנות במסך הבית.",
+  "version": "0.29.0",
+  "notes": "העתק מלא של האתר למחשב: מוצרים, לקוחות, הזמנות, עמודים וקבצים.",
   "app": {
     "shell": 1,
-    "sha256": "0f4f823acb4d182ae23d8e0f3117ff9eb980229268898719df3d079dc2a65fdb",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.28.0.json.gz"
+    "sha256": "3003e46514b7e5a9d5b1179f142a41a51069afb8e2e87d6456a6fc61b9a0fa02",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.29.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
