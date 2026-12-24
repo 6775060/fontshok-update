@@ -1,10 +1,10 @@
 {
-  "version": "0.30.0",
-  "notes": "חדש: בדיקת התוכנה בלחיצה אחת (מערכת), קופונים (חנות) וקטלוגים (פונטים). תוקן: העתקת קישור לתשלום.",
+  "version": "0.31.0",
+  "notes": "החלפת פרויקט: הישן עובר לארכיון. תצוגה של קבוצה אחת בשורה. תיקון כרטיסים עם מסך ריק.",
   "app": {
     "shell": 1,
-    "sha256": "4cd6e8676df05ba85137aff8b4a80ff3f862ca282583ed1df3395c0e48b15764",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.30.0.json.gz"
+    "sha256": "ba26b5028300be1faea3de5b54b286fe940d4cfc913c5a47531ac100af87d199",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.31.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
