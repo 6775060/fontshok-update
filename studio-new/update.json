@@ -1,10 +1,10 @@
 {
-  "version": "0.31.0",
-  "notes": "החלפת פרויקט: הישן עובר לארכיון. תצוגה של קבוצה אחת בשורה. תיקון כרטיסים עם מסך ריק.",
+  "version": "0.32.0",
+  "notes": "חדש: טקסטים ותמונות של מוצרים (פונטים): כותרת ותיאור בגוגל, תמונה לשיתוף, תמונה ראשית.",
   "app": {
     "shell": 1,
-    "sha256": "ba26b5028300be1faea3de5b54b286fe940d4cfc913c5a47531ac100af87d199",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.31.0.json.gz"
+    "sha256": "70d306a1f5d1a0ec629d0b05b8d8c16da8bc1e39ed189537b86c568d43031944",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.32.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
