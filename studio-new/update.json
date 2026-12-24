@@ -1,10 +1,10 @@
 {
-  "version": "0.27.0",
-  "notes": "הזמנות בתוכנה: צפייה, זיכוי, ביטול, והזמנה חדשה עם קישור לתשלום.",
+  "version": "0.28.0",
+  "notes": "הוראות קבע: מי מחויב, כמה ומתי, ועצירה. מעקב אחרי הזמנות במסך הבית.",
   "app": {
     "shell": 1,
-    "sha256": "88603ab683481cc9df4c9b3318e687afd073d563e769479e0464cd3093ff1ed2",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.27.0.json.gz"
+    "sha256": "0f4f823acb4d182ae23d8e0f3117ff9eb980229268898719df3d079dc2a65fdb",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.28.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
