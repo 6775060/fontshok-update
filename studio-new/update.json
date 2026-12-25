@@ -1,10 +1,10 @@
 {
-  "version": "0.39.2",
-  "notes": "הכפתור הראשי ו\"עוד\" מסודרים באותה שורה, \"עוד\" משמאל, בכל המסכים.",
+  "version": "0.40.0",
+  "notes": "חיפוש עצמאי של אתר הבית לכל לקוח, ואתה רק מאשר. פירוט המינויים לפי סוג, ומי קנה מינוי ולא מופיע כפעיל.",
   "app": {
     "shell": 1,
-    "sha256": "c66301a4171cb5e66a81b108847823b8fffdf416e3c7f1ae10335e0bfcf8cf0d",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.39.2.json.gz"
+    "sha256": "c67cbde40d8e7aefca3d4c75f0ad194cbb431dcd4ff7db2525dd1e3f4442ca2d",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.40.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
