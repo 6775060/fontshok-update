@@ -1,10 +1,10 @@
 {
-  "version": "0.36.0",
-  "notes": "פרויקטים חדשים: אתר בית לכל מעצב בכרטיס שלו, סריקה של תיקי העבודות, וחיפוש ממוקד של אתרים עם הפונטים שלך.",
+  "version": "0.37.0",
+  "notes": "הצילום בכרטיס מתחיל תמיד מראש האתר. חסר פונט? לוחצים ובוחרים, ומה שכבר ידוע מושלם לבד. ארכיון עם סינון לפי סיבה. השלמת תמונות לגלריה בלחיצה, ותצוגה לכל אתר. כללי המינויים שלך: וובסטופ עד 36 בשנה, אקדמיק 3 בשנה, אקסטרה ורוכש ללא הגבלה. אתר שהלקוח רשם לא מופיע ב\"פתוחים\". טבלאות עם חצים במקלדת, פעולות לכמה אתרים יחד, השלמת קרדיטים וסידור כתובות.",
   "app": {
     "shell": 1,
-    "sha256": "e57d82ad9d9462a31753793333214f0ecdbc1edae64fa81702b9c96d0f4cf2d4",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.36.0.json.gz"
+    "sha256": "48289fd2d30efe227d582becd1737a6722cc80d13be52ed07296c2d151414159",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.37.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
