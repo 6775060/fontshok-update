@@ -1,10 +1,10 @@
 {
-  "version": "0.39.1",
-  "notes": "בחירת כרטיסים בקבוצות: הפעולות מופיעות מעל הרשימה ונשארות גלויות, גם בקבוצות סגורות. החלפת פרויקט לכרטיס אחד או לכמה יחד.",
+  "version": "0.39.2",
+  "notes": "הכפתור הראשי ו\"עוד\" מסודרים באותה שורה, \"עוד\" משמאל, בכל המסכים.",
   "app": {
     "shell": 1,
-    "sha256": "2e8ad1f3c73865a98915945306dde8e7e1bf979a4d70b49459460cc6a0812360",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.39.1.json.gz"
+    "sha256": "c66301a4171cb5e66a81b108847823b8fffdf416e3c7f1ae10335e0bfcf8cf0d",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.39.2.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
