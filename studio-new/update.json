@@ -1,10 +1,10 @@
 {
-  "version": "0.37.0",
-  "notes": "הצילום בכרטיס מתחיל תמיד מראש האתר. חסר פונט? לוחצים ובוחרים, ומה שכבר ידוע מושלם לבד. ארכיון עם סינון לפי סיבה. השלמת תמונות לגלריה בלחיצה, ותצוגה לכל אתר. כללי המינויים שלך: וובסטופ עד 36 בשנה, אקדמיק 3 בשנה, אקסטרה ורוכש ללא הגבלה. אתר שהלקוח רשם לא מופיע ב\"פתוחים\". טבלאות עם חצים במקלדת, פעולות לכמה אתרים יחד, השלמת קרדיטים וסידור כתובות.",
+  "version": "0.38.0",
+  "notes": "תוקן המסך הריק בכרטיסים. נקסוס נוסף. שמירה והבא בלחיצה אחת, גם בלי שינוי. לשונית \"שמות\": איתור שמות דומים ומיזוג לשם המקורי. \"+ עוד יוצר\" לקרדיט משותף ולמפתח.",
   "app": {
     "shell": 1,
-    "sha256": "48289fd2d30efe227d582becd1737a6722cc80d13be52ed07296c2d151414159",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.37.0.json.gz"
+    "sha256": "019e1080c4174f7d5566847c129a20d2cd5eed6c708c0a0ec26f1670830fb077",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.38.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
