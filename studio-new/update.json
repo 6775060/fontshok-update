@@ -1,10 +1,10 @@
 {
-  "version": "0.38.0",
-  "notes": "תוקן המסך הריק בכרטיסים. נקסוס נוסף. שמירה והבא בלחיצה אחת, גם בלי שינוי. לשונית \"שמות\": איתור שמות דומים ומיזוג לשם המקורי. \"+ עוד יוצר\" לקרדיט משותף ולמפתח.",
+  "version": "0.39.0",
+  "notes": "חשודים: מי, למה ובאיזו רמה. תיעוד שימוש: צילום עם תאריך וקובץ PDF לכל אתר בבירור, גם אוטומטית. רישום אתרים מהסריקות לתוך המינוי של הלקוח, 3 לכל חודש. אתר אישי בכרטיס של כל לקוח.",
   "app": {
     "shell": 1,
-    "sha256": "019e1080c4174f7d5566847c129a20d2cd5eed6c708c0a0ec26f1670830fb077",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.38.0.json.gz"
+    "sha256": "ac05e0a00be155b2b715f34e871aa5d75eb61fc9cb558cbf0f7082e30cfa4165",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.39.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
