@@ -1,10 +1,10 @@
 {
-  "version": "0.41.1",
-  "notes": "מייל לא נשלח? כפתור \"מה חוסם?\" בודק ואומר את הסיבה ומה לעשות. שם הסוכנות מחובר לאדם שמאחוריה, למיזוג לשם המקורי. מספר המינויים מכל סוג, בבית ובלקוחות.",
+  "version": "0.42.0",
+  "notes": "לקוחות עבר: זיהוי לבד של מי שהיה מנוי, וגם סימון ביד. העברת לקוחות ממינוי למינוי, בסימון או בגרירה, וזה משתנה גם באתר.",
   "app": {
     "shell": 1,
-    "sha256": "faca876fc4cb4fbc4a497fb08de0ab3c3b3e1fdf1c48590dd6c6d54a925e9ac6",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.41.1.json.gz"
+    "sha256": "ce7a820b27a987662ef2383f9733f43ca7c233664bee248dd0dd02c6558b02a6",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.42.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
