@@ -1,10 +1,10 @@
 {
-  "version": "0.40.0",
-  "notes": "חיפוש עצמאי של אתר הבית לכל לקוח, ואתה רק מאשר. פירוט המינויים לפי סוג, ומי קנה מינוי ולא מופיע כפעיל.",
+  "version": "0.41.0",
+  "notes": "שם הסוכנות מחובר לאדם שמאחוריה, ומוצע למיזוג לשם שהלקוח רשם באתר. מספר המינויים מכל סוג, בבית ובלקוחות.",
   "app": {
     "shell": 1,
-    "sha256": "c67cbde40d8e7aefca3d4c75f0ad194cbb431dcd4ff7db2525dd1e3f4442ca2d",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.40.0.json.gz"
+    "sha256": "d275fb86ccaf4dde6856c7716fd84931f2183d358481d461599c8437491dc0de",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.41.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
