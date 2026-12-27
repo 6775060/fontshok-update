@@ -1,10 +1,10 @@
 {
-  "version": "0.45.0",
-  "notes": "חיפוש אתרי לקוחות: השערה או גוגל, ואתה מאשר בלחיצה. הפרויקטים שלהם נסרקים לבד. איסוף אתרים חדשים מכל עמוד. תג שם מאומת ומיזוג שמות. מייל נשלח ישירות מהתוכנה כשהסורק לא מתחבר.",
+  "version": "0.46.0",
+  "notes": "כפתור שליחת הודעה ליד לבירור: נוסח מוכן לפי הסיבה, תצוגה מקדימה, ושליחה לאזור האישי או במייל. נרשם מתי נשלחה הודעה, ומי עוד לא ענה.",
   "app": {
     "shell": 1,
-    "sha256": "364bb6e7d3bbb43b524e616fd8ccd7b58a0359e61d8c19cedfdd4a078f8d4506",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.45.0.json.gz"
+    "sha256": "f44efb89911395996ee85fc82d6e15aa3ec85838f85be5fa64e45ac5daed19ea",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.46.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
