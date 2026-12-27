@@ -1,10 +1,10 @@
 {
-  "version": "0.44.2",
-  "notes": "הודעות עוגיות וחלונות קופצים נסגרים לפני כל צילום, גם בתיעוד שימוש. אם הודעה נפתחת בזמן הצילום, הוא נעשה שוב.",
+  "version": "0.45.0",
+  "notes": "חיפוש אתרי לקוחות: השערה או גוגל, ואתה מאשר בלחיצה. הפרויקטים שלהם נסרקים לבד. איסוף אתרים חדשים מכל עמוד. תג שם מאומת ומיזוג שמות. מייל נשלח ישירות מהתוכנה כשהסורק לא מתחבר.",
   "app": {
     "shell": 1,
-    "sha256": "ba0efc799a2cbdbd4d3da4294ac8c3d297f1c21d4497a9a733167d9c6107aec7",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.44.2.json.gz"
+    "sha256": "364bb6e7d3bbb43b524e616fd8ccd7b58a0359e61d8c19cedfdd4a078f8d4506",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.45.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
