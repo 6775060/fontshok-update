@@ -1,10 +1,10 @@
 {
-  "version": "0.46.1",
-  "notes": "הודעה ללקוח יוצאת כמכתב אישי של שירות הלקוחות, עם החתימה והלוגו המלא.",
+  "version": "0.46.2",
+  "notes": "ההודעות ללקוחות נכתבו מחדש בסגנון שלך: שורות קצרות, חם ופשוט.",
   "app": {
     "shell": 1,
-    "sha256": "2b970dc4482b436140d6ed6ad35228cb127c2215d8ed68b1d6e52b060b0aca28",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.46.1.json.gz"
+    "sha256": "4f06618223c7539f946525e6f1dc4001e1fef8441c8d72686c4f135f4275c464",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.46.2.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
