@@ -1,10 +1,10 @@
 {
-  "version": "0.44.1",
-  "notes": "ההצעה למסיימי אקדמיק: וובסטופ ב־199 ₪ לחודש, בטקסט ובקופון.",
+  "version": "0.44.2",
+  "notes": "הודעות עוגיות וחלונות קופצים נסגרים לפני כל צילום, גם בתיעוד שימוש. אם הודעה נפתחת בזמן הצילום, הוא נעשה שוב.",
   "app": {
     "shell": 1,
-    "sha256": "c3ec76d864c073cf898d22774701436a4ec0e7d42f42de0f88659fbee2b80693",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.44.1.json.gz"
+    "sha256": "ba0efc799a2cbdbd4d3da4294ac8c3d297f1c21d4497a9a733167d9c6107aec7",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.44.2.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
