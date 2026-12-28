@@ -1,10 +1,10 @@
 {
-  "version": "0.58.0",
-  "notes": "תשלומי מינויים מסודרים מחדש: חיבור משלמים שרשומים ב-SUMIT בשם אחר, פעולות ישר בשורה, וכל המשלמים בטבלה אחת. בהזמנות: חיבור או הוספה של לקוח",
+  "version": "0.59.0",
+  "notes": "קמפיין רישום האתרים: קובץ בדיקה שמסביר למה כל לקוח ברשימה שלו, סימון הזמנות ידניות בלי V של אקסטרה ברנד, והוראות חדשות לדואט. הזמנה ידנית ב-0 ש״ח נחשבת רכישה גם בבדיקת רישיון",
   "app": {
     "shell": 1,
-    "sha256": "7696bdc17325ac9946ca52b85191ead50ee7ac5197c7948b8827f4131091a4c4",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.58.0.json.gz"
+    "sha256": "2cb625234942837d1237b9f0e34a1bf1bf2fb22b7e3d942cc62004a3664646ff",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.59.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
