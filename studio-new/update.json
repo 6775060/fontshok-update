@@ -1,10 +1,10 @@
 {
-  "version": "0.51.1",
-  "notes": "בגלריה מופיע שם הלקוח שרשם כל אתר, ואפשר לתקן את שם האתר לפני האישור",
+  "version": "0.52.0",
+  "notes": "מסך תשלומי מינויים: רואים מי משלם ומה דורש טיפול, מתוך האקסל של SUMIT ובלי עלות",
   "app": {
     "shell": 1,
-    "sha256": "51b77afb67886f5af79f5355bfff6835b57b87168de0b4c6ed0ad6494e554648",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.51.1.json.gz"
+    "sha256": "f8f2e17cd2a45ec558abb27d57c11ea585dae8669316777e0c5d441ab2ee1e94",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.52.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
