@@ -1,10 +1,10 @@
 {
-  "version": "0.47.2",
-  "notes": "מייל כמכתב עם הלוגו המלא, בדיקת שליחה עד הסוף ושליחה מ־Gmail בדפדפן. אקדמי אחרי שנה: הצעת מעבר, ומי עוד משלם את המחיר הישן.",
+  "version": "0.48.0",
+  "notes": "קטלוגים עם תמונה, קישור ותיקייה לכל פונט. סגירת קבצים לאפליקציה. לתעד את כל החשודים בלחיצה. שליחה מ־Gmail בדפדפן מכל מקום. מסך בדיקת החיבור ל־SUMIT.",
   "app": {
     "shell": 1,
-    "sha256": "e934f5ed700d96b1226b54c55d4aa9203dc023e93c3b2d0494b3e1499ae8be48",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.47.2.json.gz"
+    "sha256": "d823aefda4f44276fb6375d4cd58ec6ab07dfe823e848342455929ab77761c2e",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.48.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
