@@ -1,10 +1,10 @@
 {
-  "version": "0.60.0",
-  "notes": "תשלומי מינויים: אופן התשלום. שולם מראש עד תאריך, סליקה אחרת, או בשם אחר. וליד כל לקוח כתוב התשלום האחרון שנמצא",
+  "version": "0.61.0",
+  "notes": "תשלומי מינויים: חודשים שלא שולמו, עם הסכום. השלמת תשלום לא נחשבת חיוב כפול. וקופון שנדחה מסביר בדיוק מה חסר",
   "app": {
     "shell": 1,
-    "sha256": "bb075a966e169ec5d8f9a4aeade972d7ceb4e8383d5d125640884494549078da",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.60.0.json.gz"
+    "sha256": "c5c45cdbdd5685ba2a6b1e33686d35267cc5e0c5849adf0c590f966e6ad46bcd",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.61.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
