@@ -1,10 +1,10 @@
 {
-  "version": "0.51.0",
-  "notes": "במסך הבית: אתרים חדשים שנרשמו, מינויים שהסתיימו ומכסות מלאות.",
+  "version": "0.51.1",
+  "notes": "בגלריה מופיע שם הלקוח שרשם כל אתר, ואפשר לתקן את שם האתר לפני האישור",
   "app": {
     "shell": 1,
-    "sha256": "42d52d610fedf03f9912b5be43ecbc01827f6ba903ef0dd35562d925d4490776",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.51.0.json.gz"
+    "sha256": "51b77afb67886f5af79f5355bfff6835b57b87168de0b4c6ed0ad6494e554648",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.51.1.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
