@@ -1,10 +1,10 @@
 {
-  "version": "0.46.2",
-  "notes": "ההודעות ללקוחות נכתבו מחדש בסגנון שלך: שורות קצרות, חם ופשוט.",
+  "version": "0.47.0",
+  "notes": "לשונית פיתוח בפונטים: כמה הושלם בכל פונט, מה נוסף, מה נותר, בעיות, מפרט, שפות וגרסאות.",
   "app": {
     "shell": 1,
-    "sha256": "4f06618223c7539f946525e6f1dc4001e1fef8441c8d72686c4f135f4275c464",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.46.2.json.gz"
+    "sha256": "0766764655b01d538885243cfd8520bdcc5d4e8b178e680194534c3330279447",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.47.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
