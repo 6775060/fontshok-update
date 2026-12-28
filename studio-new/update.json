@@ -1,10 +1,10 @@
 {
-  "version": "0.59.1",
-  "notes": "מייל רישום האתרים: הנוסח הקצר בשלושת המיילים, וקישור הסרה תקין",
+  "version": "0.59.2",
+  "notes": "חתימת המכתבים: תודה רבה צמוד לזמינה לכל שאלה",
   "app": {
     "shell": 1,
-    "sha256": "fa64fb1d2e5dd8cfa0df2139c3551d1d98c9cf3e4bdd0f7fa4aa22bc763a381c",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.59.1.json.gz"
+    "sha256": "147bb3a64b439654e147602f8da5da6d2e2d410939d2a464f3e2ca86dacacbe5",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.59.2.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
