@@ -1,10 +1,10 @@
 {
-  "version": "0.48.3",
-  "notes": "SUMIT בלי קריאות מיותרות. מייל בירור מהיר מהשורה, ולכמה אתרים יחד. מכתב עם חתימה ולוגו גם מ־Gmail בדפדפן.",
+  "version": "0.49.0",
+  "notes": "היסטוריית מכירות אנונימית לקובץ, לבדיקת האסטרטגיה.",
   "app": {
     "shell": 1,
-    "sha256": "1d92d00ec8197bf0b592fde21e64c9a918826865785825adc62b3ba59ca42540",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.48.3.json.gz"
+    "sha256": "a93848debc3822c6f3ffc4bb3011d66da26ea4ba75a09445abfc1fd1ba376285",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.49.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
