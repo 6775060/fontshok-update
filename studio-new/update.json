@@ -1,10 +1,10 @@
 {
-  "version": "0.49.0",
-  "notes": "היסטוריית מכירות אנונימית לקובץ, לבדיקת האסטרטגיה.",
+  "version": "0.49.1",
+  "notes": "היסטוריית מכירות מלאה, כולל החיובים החודשיים מהאקסל של SUMIT.",
   "app": {
     "shell": 1,
-    "sha256": "a93848debc3822c6f3ffc4bb3011d66da26ea4ba75a09445abfc1fd1ba376285",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.49.0.json.gz"
+    "sha256": "883323e6ad1ab6a07ee3af16985747a87acac54be6cda6b90665dca12a9585d4",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.49.1.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
