@@ -1,10 +1,10 @@
 {
-  "version": "0.49.2",
-  "notes": "נוסחי הפניות חדשים: קצרים וענייניים, עם מועד לתשובה. תזכורת אחרי שבוע.",
+  "version": "0.50.0",
+  "notes": "מציאת מייל אוטומטית באתרים. החתימה של מור כמו ב־Gmail. נוסחי פניות חדשים, ובדיקת תשובות מול ההזמנות.",
   "app": {
     "shell": 1,
-    "sha256": "7cb9d12d0f1ca79cab082ee881d1d97edcd63ea12ebb3d63bd968f6a363cc4c0",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.49.2.json.gz"
+    "sha256": "161d9262e95aaa7fc78c14d00d954d14828550c19d822ed7bf06443521eb8d67",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.50.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
