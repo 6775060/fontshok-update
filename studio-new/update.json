@@ -1,10 +1,10 @@
 {
-  "version": "0.55.0",
-  "notes": "רשימות נמענים ל־FluentCRM, ומייל רישום אתרים קצר בעיצוב הקלאסי",
+  "version": "0.55.1",
+  "notes": "מייל רישום אתרים: מכתב נקי, והלוגו המלא למטה",
   "app": {
     "shell": 1,
-    "sha256": "fa63f23a79042c61c97b054d3921a6e5011f527a6395fb29904a62ec9a14d9ef",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.55.0.json.gz"
+    "sha256": "f88c866b5a5500d61703d9a288db253507eef66fc9a2fa68745c16dfbe56ecdf",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.55.1.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
