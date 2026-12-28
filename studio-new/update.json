@@ -1,10 +1,10 @@
 {
-  "version": "0.48.1",
-  "notes": "קבוצות ואישור: הצעת קרדיט לכל כרטיס, גם לפי הסימנים שנמצאו באתר.",
+  "version": "0.48.2",
+  "notes": "מכתב מוכן למי שסיים מינוי אקדמי: הצעה לשדרוג, ותזכורת.",
   "app": {
     "shell": 1,
-    "sha256": "2d014f05317068b4644d49fa27be0972f0518e73d22bf3ccf1e47dccc55bbd65",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.48.1.json.gz"
+    "sha256": "4993986750e9eb3a3c06b73fb191119e542780f38ace1c71e9f24969f9ea5be2",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.48.2.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
