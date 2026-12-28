@@ -1,10 +1,10 @@
 {
-  "version": "0.52.1",
-  "notes": "מכתב בירור כותב את הכתובת המדויקת שבה נמצא הפונט, גם כשזה תת־אתר",
+  "version": "0.53.0",
+  "notes": "חיבור לדואט: שיחות הרישוי, עם הוכחות, חתימה ורישום על שם הלקוח",
   "app": {
     "shell": 1,
-    "sha256": "22c4099e7eed2df8869ffb891d9346beac49666cc4b792f60021fd9c982f6233",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.52.1.json.gz"
+    "sha256": "c95776b0c29601bb7067f721ca97dae077e6258ad310a3d667cc7d58fdb235c2",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.53.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
