@@ -1,10 +1,10 @@
 {
-  "version": "0.48.0",
-  "notes": "קטלוגים עם תמונה, קישור ותיקייה לכל פונט. סגירת קבצים לאפליקציה. לתעד את כל החשודים בלחיצה. שליחה מ־Gmail בדפדפן מכל מקום. מסך בדיקת החיבור ל־SUMIT.",
+  "version": "0.48.1",
+  "notes": "קבוצות ואישור: הצעת קרדיט לכל כרטיס, גם לפי הסימנים שנמצאו באתר.",
   "app": {
     "shell": 1,
-    "sha256": "d823aefda4f44276fb6375d4cd58ec6ab07dfe823e848342455929ab77761c2e",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.48.0.json.gz"
+    "sha256": "2d014f05317068b4644d49fa27be0972f0518e73d22bf3ccf1e47dccc55bbd65",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.48.1.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
