@@ -1,10 +1,10 @@
 {
-  "version": "0.57.1",
-  "notes": "תיקון: אחרי העלאת קובץ מ־SUMIT המסך מתעדכן, ורואים מה נקרא",
+  "version": "0.58.0",
+  "notes": "תשלומי מינויים מסודרים מחדש: חיבור משלמים שרשומים ב-SUMIT בשם אחר, פעולות ישר בשורה, וכל המשלמים בטבלה אחת. בהזמנות: חיבור או הוספה של לקוח",
   "app": {
     "shell": 1,
-    "sha256": "7105f5d0cb1ebb70dcf893c4295a6a32068d3b0131dcb924658d21c3cb7d0fc5",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.57.1.json.gz"
+    "sha256": "7696bdc17325ac9946ca52b85191ead50ee7ac5197c7948b8827f4131091a4c4",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.58.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
