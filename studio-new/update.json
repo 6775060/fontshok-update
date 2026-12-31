@@ -1,10 +1,10 @@
 {
-  "version": "0.61.0",
-  "notes": "תשלומי מינויים: חודשים שלא שולמו, עם הסכום. השלמת תשלום לא נחשבת חיוב כפול. וקופון שנדחה מסביר בדיוק מה חסר",
+  "version": "0.62.0",
+  "notes": "טיימר לסיום המבצעים: בוחרים יום אחד, וכל המבצעים נגמרים לבד בחצות. תוקן: סיום כל המבצעים משאיר את הנחת המשפחה הקבועה.",
   "app": {
     "shell": 1,
-    "sha256": "c5c45cdbdd5685ba2a6b1e33686d35267cc5e0c5849adf0c590f966e6ad46bcd",
-    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.61.0.json.gz"
+    "sha256": "ef3b998165c9f5d97fe32ccdbc0e149e95e7feb323d3a6302ad721d01a113bc5",
+    "url": "https://raw.githubusercontent.com/6775060/fontshok-update/main/studio-new/app-0.62.0.json.gz"
   },
   "engine": 0,
   "full": "https://github.com/6775060/fontshok-workspace/raw/downloads/studio-design-preview/FontShok-Studio-New-0.25.0.exe"
